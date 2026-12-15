@@ -218,6 +218,9 @@ cv:
         date: 2014
 
     Authoritative Bodies:
+      - name: 'Co-Spokesperson of the DFG Research Training Group [MODIUS](https://modius-grk.de/) (Model Diversity for Predicting and Understanding Complex Dynamic Systems), University of Rostock'
+        start_date: 2027
+        end_date: present
       - name: Head of the Institute for Visual and Analytic Computing, University of Rostock
         start_date: 2025
         end_date: present
