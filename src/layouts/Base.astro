@@ -1,0 +1,104 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import Icon from '../components/Icon.astro';
+import { site, nav, group } from '../lib/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = site.description } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={site.logoImage.src} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta name="color-scheme" content="light dark" />
+    <slot name="head" />
+    <script is:inline>
+      // apply the saved or system color theme before the first paint
+      const t = localStorage.getItem('theme');
+      document.documentElement.dataset.theme =
+        t ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/">
+          <Image src={site.logoImage} alt="" width={30} height={30} />
+          <span>{site.name}</span>
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+            <li class="nav-group">
+              <a href={group.url} title={group.name}>
+                Group <Icon name="mdi:arrow-top-right" />
+              </a>
+            </li>
+          </ul>
+          <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
+            <Icon name="mdi:weather-night" class="moon" />
+            <Icon name="mdi:white-balance-sunny" class="sun" />
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="container">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          © {new Date().getFullYear()} {site.name}
+        </p>
+        <ul>
+          {site.affiliations.map((a) => (
+            <li>
+              <a href={a.url}>{a.name}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>('.theme-toggle')!;
+      toggle.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('theme', next);
+      });
+    </script>
+  </body>
+</html>

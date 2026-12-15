@@ -1,0 +1,9 @@
+# keep LF line endings in the repository and in every checkout (also on Windows), as Prettier expects
+* text=auto eol=lf
+
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.svg text

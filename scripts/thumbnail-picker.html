@@ -1,0 +1,486 @@
+<!doctype html>
+<!-- The page of `npm run thumbnails -- --pick`; served by scripts/thumbnails.mjs. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Thumbnail picker</title>
+    <style>
+      :root {
+        --blue: #3c799c;
+        --line: #d9dee3;
+        --muted: #66707a;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+        color: #1d2329;
+      }
+      body {
+        margin: 0;
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        height: 100vh;
+      }
+      nav {
+        overflow-y: auto;
+        border-right: 1px solid var(--line);
+        background: #f6f7f8;
+      }
+      nav header {
+        position: sticky;
+        top: 0;
+        padding: 10px 12px;
+        background: #f6f7f8;
+        border-bottom: 1px solid var(--line);
+      }
+      nav label {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      nav button {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        gap: 10px;
+        align-items: center;
+        width: 100%;
+        padding: 6px 12px;
+        border: 0;
+        background: none;
+        text-align: left;
+        font: inherit;
+        cursor: pointer;
+      }
+      nav button:hover {
+        background: #eceff2;
+      }
+      nav button[aria-current='true'] {
+        background: #dde9f0;
+      }
+      nav img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        border-radius: 4px;
+        background: #fff;
+      }
+      nav small {
+        display: block;
+        color: var(--muted);
+      }
+      .low {
+        color: #b4610b;
+      }
+      main {
+        overflow-y: auto;
+        padding: 20px 28px 60px;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 14px;
+        margin: 28px 0 10px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .compare {
+        display: flex;
+        gap: 24px;
+        align-items: flex-start;
+        margin-top: 16px;
+      }
+      .compare figure {
+        margin: 0;
+      }
+      .compare img {
+        width: 220px;
+        height: 220px;
+        object-fit: contain;
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        display: block;
+      }
+      figcaption {
+        color: var(--muted);
+        font-size: 12px;
+        margin-top: 4px;
+      }
+      .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .actions button {
+        padding: 8px 16px;
+        border-radius: 6px;
+        border: 1px solid var(--blue);
+        background: var(--blue);
+        color: #fff;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .actions button:disabled {
+        opacity: 0.4;
+        cursor: default;
+      }
+      .status {
+        color: var(--muted);
+        font-size: 13px;
+        max-width: 260px;
+      }
+      .tiles {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .tiles button {
+        padding: 0;
+        border: 2px solid transparent;
+        border-radius: 6px;
+        background: #fff;
+        cursor: pointer;
+      }
+      .tiles button:hover,
+      .tiles button.on {
+        border-color: var(--blue);
+      }
+      .tiles img {
+        display: block;
+        height: 120px;
+        max-width: 240px;
+        object-fit: contain;
+        border-radius: 4px;
+      }
+      .pages {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+      .sheet {
+        position: relative;
+        width: 380px;
+        border: 1px solid var(--line);
+        cursor: crosshair;
+        user-select: none;
+      }
+      .sheet.big {
+        width: min(100%, 900px);
+      }
+      .sheet img {
+        display: block;
+        width: 100%;
+        pointer-events: none;
+      }
+      .sheet .n {
+        position: absolute;
+        left: 6px;
+        top: 4px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .sheet .zoom {
+        position: absolute;
+        right: 6px;
+        top: 4px;
+        border: 1px solid var(--line);
+        background: #fff;
+        border-radius: 4px;
+        cursor: pointer;
+        font: inherit;
+        font-size: 12px;
+      }
+      .box {
+        position: absolute;
+        border: 2px solid #ef7f1a;
+        background: rgb(239 127 26 / 0.12);
+        pointer-events: none;
+      }
+      .drop {
+        margin-top: 8px;
+        padding: 18px;
+        border: 2px dashed var(--line);
+        border-radius: 8px;
+        color: var(--muted);
+        text-align: center;
+      }
+      .drop.over {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      a {
+        color: var(--blue);
+      }
+      p.hint {
+        color: var(--muted);
+        margin: 0 0 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <header>
+        <strong>Thumbnails</strong><br />
+        <label><input type="checkbox" id="lowOnly" checked /> only low resolution</label>
+      </header>
+      <div id="list"></div>
+    </nav>
+    <main id="main"><p class="hint">Choose a paper on the left.</p></main>
+
+    <script type="module">
+      const LOW = 400; // thumbnails narrower than this count as low resolution
+      const $ = (sel, el = document) => el.querySelector(sel);
+      const h = (tag, props = {}, ...children) => {
+        const el = Object.assign(document.createElement(tag), props);
+        el.append(...children.filter((c) => c != null));
+        return el;
+      };
+      let { chosen, papers } = await (await fetch('/api/papers')).json();
+      // papers named on the command line are all shown; otherwise only those still to do
+      if (chosen) $('#lowOnly').checked = false;
+      let current; // the paper shown
+      let choice; // { page, box } for a PDF page, or { upload: Blob, box } for another image
+
+      function renderList() {
+        const list = $('#list');
+        list.replaceChildren();
+        const low = $('#lowOnly').checked;
+        for (const p of papers) {
+          if (low && p.resolution >= LOW && p.key !== current?.key) continue;
+          const b = h(
+            'button',
+            { onclick: () => show(p.key) },
+            p.thumbnail ? h('img', { src: p.thumbnail, alt: '' }) : h('span'),
+            h(
+              'span',
+              {},
+              p.key,
+              h('small', { className: p.resolution < LOW ? 'low' : '' }, p.resolution ? `${p.resolution} px` : 'none')
+            )
+          );
+          b.setAttribute('aria-current', p.key === current?.key);
+          list.append(b);
+        }
+      }
+      $('#lowOnly').onchange = renderList;
+      renderList();
+
+      const cropUrl = (key, spec) => `/api/crop/${key}?spec=${encodeURIComponent(JSON.stringify(spec))}`;
+
+      async function show(key) {
+        current = await (await fetch(`/api/paper/${key}`)).json();
+        choice = undefined;
+        renderList();
+        const main = $('#main');
+        const preview = h('img', { alt: '' });
+        const save = h('button', { textContent: 'Use this thumbnail', disabled: true });
+        const status = h('div', { className: 'status' });
+        const sheets = [];
+        document.onkeydown = document.onkeyup = (e) => {
+          if (e.key === 'Shift') for (const s of sheets) s.onShift(e.shiftKey);
+        };
+
+        const setChoice = (c) => {
+          choice = c;
+          save.disabled = !c;
+          status.textContent = '';
+          if (c?.upload) {
+            preview.src = c.previewUrl;
+            preview.style.objectViewBox = `inset(${c.box[1] * 100}% ${(1 - c.box[2]) * 100}% ${(1 - c.box[3]) * 100}% ${c.box[0] * 100}%)`;
+          } else if (c) {
+            preview.style.objectViewBox = '';
+            preview.src = cropUrl(key, c);
+          }
+          for (const s of sheets) s.draw(c);
+          for (const t of document.querySelectorAll('.tiles button'))
+            t.classList.toggle('on', c != null && JSON.stringify(t.spec) === JSON.stringify(c));
+        };
+
+        save.onclick = async () => {
+          save.disabled = true;
+          status.textContent = 'Rendering…';
+          const res = choice.upload
+            ? await fetch(`/api/upload/${key}?box=${encodeURIComponent(JSON.stringify(choice.box))}`, {
+                method: 'POST',
+                body: choice.upload,
+              })
+            : await fetch(`/api/save/${key}`, {
+                method: 'POST',
+                body: JSON.stringify({ page: choice.page, box: choice.box }),
+              });
+          if (!res.ok) return (status.textContent = await res.text());
+          const updated = await res.json();
+          papers = papers.map((p) => (p.key === key ? updated : p));
+          current = { ...current, ...updated };
+          $('#now').src = updated.thumbnail;
+          $('#nowCaption').textContent = `now: ${updated.resolution} px`;
+          status.textContent = 'Saved. Rebuild the site to see it there.';
+          renderList();
+        };
+
+        // a page (or an image from elsewhere) on which a box can be dragged
+        function sheet(src, n, onBox) {
+          const img = h('img', { src, alt: '', loading: 'lazy' });
+          const box = h('div', { className: 'box', hidden: true });
+          const zoom = h('button', { className: 'zoom', textContent: '⤢', title: 'larger' });
+          const el = h(
+            'div',
+            { className: 'sheet' },
+            img,
+            n && h('span', { className: 'n', textContent: n }),
+            box,
+            zoom
+          );
+          zoom.onpointerdown = (e) => e.stopPropagation();
+          zoom.onclick = () => el.classList.toggle('big');
+          let start;
+          const at = (e) => {
+            const r = el.getBoundingClientRect();
+            return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height].map((v) =>
+              Math.min(Math.max(v, 0), 1)
+            );
+          };
+          // the dragged box as fractions; with Shift held it is square (in page pixels, not fractions)
+          const boxTo = (e) => {
+            let [x, y] = at(e);
+            if (e.shiftKey) {
+              const { width: W, height: H } = el.getBoundingClientRect();
+              const [sx, sy] = [Math.sign(x - start[0]) || 1, Math.sign(y - start[1]) || 1];
+              // the largest square that fits the drag and stays on the page
+              const side = Math.min(
+                Math.max(Math.abs(x - start[0]) * W, Math.abs(y - start[1]) * H),
+                (sx > 0 ? 1 - start[0] : start[0]) * W,
+                (sy > 0 ? 1 - start[1] : start[1]) * H
+              );
+              [x, y] = [start[0] + (sx * side) / W, start[1] + (sy * side) / H];
+            }
+            return [Math.min(start[0], x), Math.min(start[1], y), Math.max(start[0], x), Math.max(start[1], y)];
+          };
+          let last; // the last pointer event of a drag, to redraw when Shift is pressed or released
+          el.onpointerdown = (e) => {
+            start = at(e);
+            el.setPointerCapture(e.pointerId);
+          };
+          el.onpointermove = (e) => {
+            if (!start) return;
+            last = e;
+            el.draw({ box: boxTo(e) }, true);
+          };
+          el.onShift = (shiftKey) => {
+            if (start && last)
+              el.draw({ box: boxTo({ clientX: last.clientX, clientY: last.clientY, shiftKey }) }, true);
+          };
+          el.onpointerup = (e) => {
+            if (!start) return;
+            const b = boxTo(e).map((v) => Math.round(v * 1e4) / 1e4);
+            start = last = undefined;
+            if (b[2] - b[0] > 0.01 && b[3] - b[1] > 0.01) onBox(b);
+            else el.draw(choice);
+          };
+          el.draw = (c, force) => {
+            const mine = force || (c && onBox.owns(c));
+            box.hidden = !mine;
+            if (mine)
+              Object.assign(box.style, {
+                left: `${c.box[0] * 100}%`,
+                top: `${c.box[1] * 100}%`,
+                width: `${(c.box[2] - c.box[0]) * 100}%`,
+                height: `${(c.box[3] - c.box[1]) * 100}%`,
+              });
+          };
+          sheets.push(el);
+          return el;
+        }
+
+        const pages = current.pages.map((_, i) => {
+          const onBox = (box) => setChoice({ page: i + 1, box });
+          onBox.owns = (c) => c.page === i + 1;
+          return sheet(`/api/page/${key}/${i + 1}`, `page ${i + 1}`, onBox);
+        });
+
+        const others = h('div', { className: 'pages' });
+        const useImage = (blob) => {
+          const previewUrl = URL.createObjectURL(blob);
+          const onBox = (box) => setChoice({ upload: blob, previewUrl, box });
+          onBox.owns = (c) => c.upload === blob;
+          others.replaceChildren(sheet(previewUrl, 'other image', onBox));
+          onBox([0, 0, 1, 1]);
+        };
+        const drop = h('div', {
+          className: 'drop',
+          textContent: 'Paste (Ctrl+V) or drop an image here, e.g. a teaser from the project page or a video frame',
+        });
+        drop.ondragover = (e) => (e.preventDefault(), drop.classList.add('over'));
+        drop.ondragleave = () => drop.classList.remove('over');
+        drop.ondrop = (e) => {
+          e.preventDefault();
+          drop.classList.remove('over');
+          const f = [...e.dataTransfer.files].find((f) => f.type.startsWith('image/'));
+          if (f) useImage(f);
+        };
+        document.onpaste = (e) => {
+          const f = [...e.clipboardData.files].find((f) => f.type.startsWith('image/'));
+          if (f) useImage(f);
+        };
+
+        const figureTiles = current.figures.map((f) => {
+          const b = h(
+            'button',
+            { title: `page ${f.page}`, onclick: () => setChoice({ page: f.page, box: f.box }) },
+            h('img', { src: cropUrl(key, { page: f.page, box: f.box }), alt: '', loading: 'lazy' })
+          );
+          b.spec = { page: f.page, box: f.box };
+          return b;
+        });
+
+        const links = [
+          current.doi && h('a', { href: `https://doi.org/${current.doi}`, target: '_blank', textContent: 'DOI' }),
+          h('a', { href: `/file/${key}.pdf`, target: '_blank', textContent: 'PDF' }),
+          h('a', {
+            href: `https://www.google.com/search?tbm=isch&q=${encodeURIComponent(current.title ?? key)}`,
+            target: '_blank',
+            textContent: 'image search',
+          }),
+          h('a', {
+            href: `https://www.youtube.com/results?search_query=${encodeURIComponent(current.title ?? key)}`,
+            target: '_blank',
+            textContent: 'video search',
+          }),
+        ].filter(Boolean);
+
+        main.replaceChildren(
+          h('h1', { textContent: current.title ?? key }),
+          h('div', {}, `${key} · `, ...links.flatMap((a, i) => (i ? [' · ', a] : [a]))),
+          h(
+            'div',
+            { className: 'compare' },
+            h(
+              'figure',
+              {},
+              h('img', { id: 'now', src: current.thumbnail ?? '', alt: '' }),
+              h('figcaption', { id: 'nowCaption', textContent: `now: ${current.resolution || 'no'} px` })
+            ),
+            h('figure', {}, preview, h('figcaption', { textContent: 'new (centered on white if not square)' })),
+            h('div', { className: 'actions' }, save, status)
+          ),
+          h('h2', { textContent: 'Figures in the paper' }),
+          figureTiles.length
+            ? h('div', { className: 'tiles' }, ...figureTiles)
+            : h('p', { className: 'hint', textContent: 'No raster figures found: drag a box on a page below.' }),
+          h('h2', { textContent: 'Pages: drag a box (hold Shift for a square)' }),
+          h('div', { className: 'pages' }, ...pages),
+          h('h2', { textContent: 'Another image' }),
+          drop,
+          others
+        );
+        if (current.spec) setChoice(current.spec);
+        save.disabled = true;
+        main.scrollTop = 0;
+      }
+
+      const first = new URLSearchParams(location.search).get('key');
+      if (first) show(first);
+    </script>
+  </body>
+</html>

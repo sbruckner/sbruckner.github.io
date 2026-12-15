@@ -1,0 +1,31 @@
+---
+// Inline SVG icon from the iconify "mdi" or "academicons" sets, e.g. <Icon name="mdi:email-outline" />
+import mdi from '@iconify-json/mdi/icons.json';
+import academicons from '@iconify-json/academicons/icons.json';
+
+interface Props {
+  name: string;
+  size?: number | string;
+  class?: string;
+}
+
+const sets: Record<string, any> = { mdi, academicons };
+const { name, size = '1em', class: className } = Astro.props;
+const [prefix, id] = name.split(':');
+const set = sets[prefix];
+const icon = set?.icons[id];
+if (!icon) throw new Error(`Unknown icon: ${name}`);
+const width = icon.width ?? set.width ?? 24;
+const height = icon.height ?? set.height ?? 24;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox={`0 0 ${width} ${height}`}
+  width={size}
+  height={size}
+  aria-hidden="true"
+  focusable="false"
+  class:list={['icon', className]}
+  set:html={icon.body}
+/>

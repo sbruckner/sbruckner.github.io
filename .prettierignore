@@ -1,0 +1,7 @@
+dist/
+.astro/
+node_modules/
+public/
+content/publications.bib
+content/**/*.pdf
+package-lock.json

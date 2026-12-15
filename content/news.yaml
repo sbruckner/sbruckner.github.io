@@ -1,0 +1,10 @@
+# Extra items for "Recent activities" on the home page (grouped by year; the month only orders items within a year).
+#
+# New papers, honors and completed PhD theses appear there automatically (from publications.bib and cv.yaml),
+# so this file is only for everything else: talks, keynotes, events, new roles, new team members, ...
+# The date can be a year (2026), a month (2026-03) or a day (2026-03-14); text may use Markdown links.
+#
+# - date: 2026-03
+#   text: Keynote at [Some Conference](https://example.org)
+
+[]

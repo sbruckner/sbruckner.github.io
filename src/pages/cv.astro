@@ -1,0 +1,165 @@
+---
+import Base from '../layouts/Base.astro';
+import CareerTimeline from '../components/CareerTimeline.astro';
+import Icon from '../components/Icon.astro';
+import { getCv, countEntries } from '../lib/cv';
+import { getPublications } from '../lib/bib';
+
+const cv = getCv();
+
+// an icon per CV section (by its title in cv.yaml); other sections get a plain dot
+const SECTION_ICONS: Record<string, string> = {
+  'Personal Information': 'mdi:account-outline',
+  Experience: 'mdi:briefcase-outline',
+  Education: 'mdi:school-outline',
+  'Honors and Awards': 'mdi:trophy-outline',
+  'Editorial Boards': 'mdi:book-open-page-variant-outline',
+  'Chairing and Organization': 'mdi:calendar-star',
+  'Juries and Award Committees': 'mdi:medal-outline',
+  'Authoritative Bodies': 'mdi:bank-outline',
+  'Program Committees': 'mdi:account-group-outline',
+  'Supervised PhD Theses': 'mdi:account-school-outline',
+};
+const iconOf = (title: string) => SECTION_ICONS[title] ?? 'mdi:circle-medium';
+
+const stats = [
+  {
+    value: getPublications().length,
+    label: 'publications',
+    href: '/publications/',
+    icon: 'mdi:file-document-multiple-outline',
+  },
+  {
+    value: countEntries(cv, 'Supervised PhD Theses'),
+    label: 'PhD theses supervised',
+    href: '#supervised-phd-theses',
+    icon: iconOf('Supervised PhD Theses'),
+  },
+  {
+    value: countEntries(cv, 'Honors and Awards'),
+    label: 'awards and honors',
+    href: '#honors-and-awards',
+    icon: iconOf('Honors and Awards'),
+  },
+  {
+    value: countEntries(cv, 'Program Committees'),
+    label: 'program committee memberships',
+    href: '#program-committees',
+    icon: iconOf('Program Committees'),
+  },
+];
+---
+
+<Base title="CV" description={`Curriculum vitae of ${cv.name}.`}>
+  <header class="page-head">
+    <h1>Curriculum Vitae</h1>
+  </header>
+
+  <ul class="stats">
+    {stats.map((s) => (
+      <li>
+        <a href={s.href}>
+          <Icon name={s.icon} class="stat-icon" />
+          <span class="stat-value">{s.value}</span>
+          <span class="stat-label">{s.label}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <CareerTimeline experience={cv.experience} education={cv.education} />
+
+  <div class="cv-layout">
+    <nav class="toc" aria-label="CV sections">
+      <ul>
+        {cv.sections.map((s) => (
+          <li>
+            <a href={`#${s.id}`}>
+              <Icon name={iconOf(s.title)} />
+              {s.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="cv-sections">
+      {cv.sections.map((s) => (
+        <section id={s.id} class="cv-section">
+          <h2>
+            <span class="cv-icon">
+              <Icon name={iconOf(s.title)} />
+            </span>
+            {s.title}
+          </h2>
+          {s.labels && (
+            <dl class="cv-map">
+              {s.labels.map((l) => (
+                <>
+                  <dt set:html={l.label} />
+                  <dd set:html={l.details} />
+                </>
+              ))}
+            </dl>
+          )}
+          {s.rows.length > 0 && (
+            <ol class="cv-list">
+              {s.rows.map((r) => (
+                <li>
+                  <span class="cv-year">{r.when}</span>
+                  <div class="cv-entry">
+                    {r.title && <p class="cv-title" set:html={r.title} />}
+                    {r.subtitle && <p class="cv-inst" set:html={r.subtitle} />}
+                    {r.summary && <p class="cv-summary" set:html={r.summary} />}
+                    {r.highlights.length > 0 && (
+                      <ul class="cv-desc">
+                        {r.highlights.map((h) => (
+                          <li set:html={h} />
+                        ))}
+                      </ul>
+                    )}
+                    {r.items.length > 0 && (
+                      <ul class="cv-items">
+                        {r.items.map((h) => (
+                          <li set:html={h} />
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          )}
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<script>
+  // highlight the CV section currently in view in the side navigation
+  const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('.toc a')].map((a) => [a.hash.slice(1), a]));
+  const highlight = (id: string) => {
+    links.forEach((a) => a.classList.remove('active'));
+    links.get(id)?.classList.add('active');
+  };
+  // after a click on a section link, highlight its target at once and keep it while the page scrolls there
+  let jumping = false;
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (!a || !links.has(a.hash.slice(1))) return;
+    highlight(a.hash.slice(1));
+    jumping = true;
+    const done = () => (jumping = false);
+    addEventListener('scrollend', done, { once: true });
+    setTimeout(done, 1500); // no scrollend if the page did not move
+  });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (jumping) return;
+      for (const e of entries) if (e.isIntersecting) highlight(e.target.id);
+    },
+    { rootMargin: '-20% 0px -70% 0px' }
+  );
+  document.querySelectorAll('.cv-section').forEach((s) => observer.observe(s));
+</script>

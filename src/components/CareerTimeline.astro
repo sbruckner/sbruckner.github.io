@@ -1,0 +1,91 @@
+---
+// Career timeline (one row per position, oldest at the top) with degrees as markers on the axis.
+// Built from the Experience and Education sections of cv.yaml.
+import { span, type Experience, type Education } from '../lib/cv';
+
+interface Props {
+  experience: Experience[];
+  education: Education[];
+}
+
+const { experience, education } = Astro.props;
+const now = new Date().getFullYear();
+const shortPlace = (company: string) => company.split(',').pop()!.trim();
+
+const rows = experience
+  .map((e) => ({ e, s: span(e, now) }))
+  .filter((r) => r.s)
+  .sort((a, b) => a.s![0] - b.s![0] || a.s![1] - b.s![1])
+  .map(({ e, s }) => ({
+    title: e.position,
+    place: shortPlace(e.company),
+    start: s![0],
+    end: s![1],
+    current: String(e.end_date) === 'present',
+  }));
+const degrees = education
+  .map((d) => ({ label: d.degree ?? d.area, year: span(d)?.[0] }))
+  .filter((d): d is { label: string; year: number } => d.year != null);
+
+const first = Math.min(...rows.map((r) => r.start), ...degrees.map((d) => d.year));
+const last = now + 1;
+
+// SVG units
+const W = 1000;
+const padL = 10;
+const padR = 10;
+const rowH = 34;
+const barH = 10;
+const top = 8;
+const axisY = top + rows.length * rowH + 14;
+const H = axisY + 46;
+const x = (yr: number) => padL + ((yr - first) / (last - first)) * (W - padL - padR);
+const ticks = Array.from({ length: last - first + 1 }, (_, i) => first + i).filter((y) => y % 5 === 0);
+---
+
+<figure class="career">
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="career-title">
+    <title id="career-title">Career timeline</title>
+    {ticks.map((t) => (
+      <g class="tick">
+        <line x1={x(t)} x2={x(t)} y1={top} y2={axisY} />
+        <text x={x(t)} y={axisY + 40}>
+          {t}
+        </text>
+      </g>
+    ))}
+    <line class="axis" x1={padL} x2={W - padR} y1={axisY} y2={axisY} />
+    {rows.map((r, i) => {
+      const x0 = x(r.start);
+      const x1 = x(r.current ? last : r.end);
+      const y = top + i * rowH + rowH / 2;
+      // label right of the bar, unless the bar reaches into the right half
+      const right = x1 < W * 0.62;
+      return (
+        <g class:list={['position', { current: r.current }]}>
+          <title>
+              {r.title}, {r.place} ({r.start}–{r.current ? 'today' : r.end})
+            </title>
+          <rect x={x0} y={y - barH / 2} width={Math.max(x1 - x0, barH)} height={barH} rx={barH / 2} />
+          <text x={right ? x1 + 10 : x0 - 10} y={y + 4.5} text-anchor={right ? 'start' : 'end'}>
+            <tspan class="pos">{r.title}</tspan>
+            <tspan class="place" dx="6">
+              {r.place}
+            </tspan>
+          </text>
+        </g>
+      );
+    })}
+    {degrees.map((d) => (
+      <g class="degree">
+        <title>
+            {d.label} ({d.year})
+          </title>
+        <circle cx={x(d.year + 0.5)} cy={axisY} r="5" />
+        <text x={x(d.year + 0.5)} y={axisY + 20}>
+          {d.label}
+        </text>
+      </g>
+    ))}
+  </svg>
+</figure>

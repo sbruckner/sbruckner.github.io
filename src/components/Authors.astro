@@ -1,0 +1,17 @@
+---
+import { authorName, type Author } from '../lib/bib';
+
+interface Props {
+  authors: Author[];
+}
+
+const { authors } = Astro.props;
+const sep = (i: number) => (i === 0 ? '' : i === authors.length - 1 ? (authors.length > 2 ? ', and ' : ' and ') : ', ');
+---
+
+{authors.map((a, i) => (
+  <>
+    {sep(i)}
+    {a.self ? <strong class="self">{authorName(a)}</strong> : authorName(a)}
+  </>
+))}

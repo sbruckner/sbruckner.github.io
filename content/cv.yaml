@@ -1,0 +1,523 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+# CV in RenderCV format (https://docs.rendercv.com/user_guide/structure_of_the_yaml_input_file/).
+#
+# - Each key under "sections" is a section title; sections appear in this order.
+# - Entry types are recognized by their fields:
+#     experience: company, position, start_date, end_date (or "present"), location, highlights
+#     education:  institution, area, degree, date or start_date/end_date, highlights
+#     normal:     name, date (or start_date/end_date), location, summary, highlights
+#     one-line:   label, details
+# - Dates are years (2026), year-month (2026-05), or "present".
+# - Text may use Markdown: **bold**, *italic*, [link text](https://...).
+# - The first line lets VS Code (with the YAML extension) check this file against the RenderCV schema while you type.
+
+cv:
+  name: Stefan Bruckner
+  location: Rostock, Germany
+  email: stefan.bruckner@uni-rostock.de
+  website: https://sbruckner.github.io
+  social_networks:
+    - network: ORCID
+      username: 0000-0002-0885-8402
+    - network: Google Scholar
+      username: 23uJZDoAAAAJ
+    - network: LinkedIn
+      username: bruckner
+    - network: YouTube
+      username: StefanBruckner
+  sections:
+    Personal Information:
+      - label: Date of Birth
+        details: June 2, 1980
+      - label: Languages
+        details: German, English
+
+    Experience:
+      - company: Institute for Visual and Analytic Computing, University of Rostock
+        position: Professor of Visual Analytics
+        location: Germany
+        start_date: 2023
+        end_date: present
+      - company: Department of Informatics, University of Bergen
+        position: Professor of Visualization
+        location: Norway
+        start_date: 2013
+        end_date: 2023
+      - company: Graphics, Usability, and Visualization Lab, Simon Fraser University
+        position: Postdoctoral Research Fellow
+        location: Canada
+        start_date: 2009
+        end_date: 2010
+      - company: Institute of Computer Graphics and Algorithms, TU Wien
+        position: Assistant Professor
+        location: Austria
+        start_date: 2008
+        end_date: 2013
+      - company: Institute of Computer Graphics and Algorithms, TU Wien
+        position: Research Assistant
+        location: Austria
+        start_date: 2004
+        end_date: 2008
+
+    Education:
+      - institution: TU Wien
+        area: Practical Computer Science
+        degree: Habilitation
+        location: Austria
+        date: 2012
+        highlights:
+          - 'Degree: Privatdozent (Priv.-Doz.)'
+          - 'Habilitation thesis: [Visual Exploration and Analysis of Volumetric Data](https://sbruckner.github.io/assets/pdf/Bruckner-2012-VEA-Thesis.pdf)'
+      - institution: TU Wien
+        area: Computer Science
+        degree: PhD
+        location: Austria
+        date: 2008
+        highlights:
+          - 'Degree: Doctor technicae (Dr.techn.)'
+          - 'Dissertation: [Interactive Illustrative Volume Visualization](https://sbruckner.github.io/assets/pdf/Bruckner-2008-IIV-Thesis.pdf)'
+      - institution: TU Wien
+        area: Computer Science
+        degree: Master
+        location: Austria
+        date: 2004
+        highlights:
+          - 'Degree: Diplom-Ingenieur (Dipl.-Ing.)'
+          - "Master's Thesis: [Efficient Volume Visualization of Large Medical Datasets](https://sbruckner.github.io/assets/pdf/Bruckner-2004-EVV-Thesis.pdf)"
+
+    Honors and Awards:
+      - name: VCBM Best Short Paper Award
+        date: 2025
+      - name: IEEE VIS Best Short Paper Honorable Mention
+        date: 2025
+      - name: Dirk Bartz Prize for Visual Computing in Medicine and Life Sciences 2023 (1st place)
+        date: 2023
+      - name: VMV Best Paper Award
+        date: 2022
+      - name: VINCI Best Short Paper Award
+        date: 2022
+      - name: Bio+MedVis Best Redesign Challenge Award
+        date: 2022
+      - name: VCBM Best Paper Honorable Mention
+        date: 2022
+      - name: VCBM Best Paper Honorable Mention
+        date: 2021
+      - name: IEEE TVCG Best Reviewer Honorable Mention
+        date: 2021
+      - name: CGI Best Interdisciplinary Presentation Award
+        date: 2020
+      - name: EuroVis Best Poster Award
+        date: 2019
+      - name: Dirk Bartz Prize for Visual Computing in Medicine 2019 (2nd place)
+        date: 2019
+      - name: Computers & Graphics Associate Editor of the Year
+        date: 2018
+      - name: ACM Distinguished Speaker
+        date: 2018
+      - name: IEEE SciVis Best Paper Honorable Mention
+        date: 2018
+      - name: SCCG Best Paper Award
+        date: 2017
+      - name: SCCG Best Paper Award
+        date: 2015
+      - name: IEEE TVCG Best Reviewer Award
+        date: 2015
+      - name: VCBM Best Paper Award
+        date: 2014
+      - name: VCBM Best Paper Honorable Mention
+        date: 2014
+      - name: SCCG Best Paper Award 2013
+        date: 2013
+      - name: Eurographics Recognition of Service Award
+        date: 2012
+      - name: Eurographics Young Researcher Award
+        date: 2011
+      - name: EuroVis Best Paper Award
+        date: 2010
+      - name: Eurographics 3rd Best Paper Award
+        date: 2007
+      - name: Karl-Heinz Höhne Award for Medical Visualization
+        date: 2006
+      - name: CESCG Best Paper Award
+        date: 2004
+      - name: CESCG Best Presentation Award
+        date: 2004
+
+    Editorial Boards:
+      - name: IEEE Transactions on Visualization and Computer Graphics
+        summary: Associate Editor
+        start_date: 2022
+        end_date: present
+      - name: Computers & Graphics
+        summary: Associate Editor
+        start_date: 2014
+        end_date: present
+
+    Chairing and Organization:
+      - name: IEEE VIS Area Paper Chair (Data Transformations)
+        date: 2027
+      - name: IEEE VIS Area Paper Chair (Data Transformations)
+        date: 2026
+      - name: ACM SIGSIM PADS Special Track Chair on Visualization
+        date: 2025
+      - name: Workshop on Visualization, Visual Analytics, and Visual Computing Chair
+        date: 2025
+      - name: IEEE VIS Workshop Chair
+        date: 2024
+      - name: EuroVis STAR Chair
+        date: 2023
+      - name: IEEE VIS Workshop Chair
+        date: 2023
+      - name: EuroVis STAR Chair
+        date: 2022
+      - name: IEEE VIS Tutorial Chair
+        date: 2022
+      - name: IEEE VIS Tutorial Chair
+        date: 2021
+      - name: Eurographics Medical Prize Chair
+        date: 2019
+      - name: IEEE PacificVis Paper Chair
+        date: 2018
+      - name: Eurographics Medical Prize Chair
+        date: 2017
+      - name: VCBM Paper Chair
+        date: 2017
+      - name: VCBM Paper Chair
+        date: 2016
+      - name: EuroVis Paper Chair
+        date: 2012
+
+    Juries and Award Committees:
+      - name: Head of the EuroVis Best PhD Award Committee
+        date: 2026
+      - name: IEEE PacificVis Best Journal Paper Committee
+        date: 2025
+      - name: EuroVis Best Short Paper Committee
+        date: 2025
+      - name: VCBM Best Short Paper Committee
+        date: 2024
+      - name: IEEE VIS Paper Committee
+        date: 2023
+      - name: Karl-Heinz Höhne Award for Medical Visualization Jury Member
+        date: 2023
+      - name: Eurographics Best PhD Award Committee
+        date: 2022
+      - name: Eurographics Best PhD Award Committee
+        date: 2021
+      - name: EuroVis Best PhD Award Committee
+        date: 2020
+      - name: VCBM Best Paper Committee
+        date: 2020
+      - name: Karl-Heinz Höhne Award for Medical Visualization Jury Member
+        date: 2020
+      - name: Karl-Heinz Höhne Award for Medical Visualization Jury Member
+        date: 2018
+      - name: Karl-Heinz Höhne Award for Medical Visualization Jury Member
+        date: 2016
+      - name: Karl-Heinz Höhne Award for Medical Visualization Jury Member
+        date: 2014
+
+    Authoritative Bodies:
+      - name: Head of the Institute for Visual and Analytic Computing, University of Rostock
+        start_date: 2025
+        end_date: present
+      - name: Member of the Faculty Council of the Faculty of Computer Science and Electrical Engineering, University of Rostock
+        start_date: 2025
+        end_date: present
+      - name: Member of the Study Commission for Computer Science, University of Rostock
+        start_date: 2025
+        end_date: present
+      - name: Speaker of the GI (German Informatics Society) Working Group for Visual Computing in Biology and Medicine
+        start_date: 2024
+        end_date: present
+      - name: Member of the Steering Committee of the GI (German Informatics Society) Division for Computer Graphics
+        start_date: 2023
+        end_date: present
+      - name: Member of the Eurographics Executive Committee
+        start_date: 2019
+        end_date: present
+      - name: Member of the Eurographics Workshop Board
+        start_date: 2019
+        end_date: present
+      - name: Member of the Mohn Medical Imaging and Visualization Centre Leadership Team, University of Bergen
+        start_date: 2018
+        end_date: 2023
+      - name: Member of the Department Council for Informatics, University of Bergen
+        start_date: 2017
+        end_date: 2023
+
+    Program Committees:
+      - name: EuroVis
+        date: 2027
+      - name: IEEE PacificVis Journal Track
+        date: 2026
+      - name: Eurographics
+        date: 2026
+      - name: EuroVis
+        date: 2026
+      - name: International Symposium on Vision, Modeling, and Visualization
+        date: 2026
+      - name: IEEE PacificVis Journal Track
+        date: 2025
+      - name: IEEE VIS
+        date: 2025
+      - name: International Symposium on Vision, Modeling, and Visualization
+        date: 2025
+      - name: Eurographics Workshop on Visual Computing for Biology and Medicine
+        date: 2025
+      - name: IEEE VIS
+        date: 2024
+      - name: Eurographics
+        date: 2024
+      - name: Eurographics Workshop on Visual Computing for Biology and Medicine
+        date: 2024
+      - name: EuroVis Short Papers
+        date: 2024
+      - name: IEEE PacificVis
+        date: 2023
+      - name: IEEE VIS
+        date: 2023
+      - name: IEEE VIS Short Papers
+        date: 2023
+      - name: IEEE PacificVis
+        date: 2022
+      - name: CAD/Graphics
+        date: 2021
+      - name: Computer Graphics International
+        date: 2021
+      - name: EuroVis
+        date: 2021
+      - name: IEEE VIS
+        date: 2021
+      - name: Computer Graphics International
+        date: 2020
+      - name: EuroVis
+        date: 2020
+      - name: IEEE PacificVis
+        date: 2020
+      - name: IEEE VIS
+        date: 2020
+      - name: ACM Symposium on Virtual Reality Software and Technology
+        date: 2019
+      - name: Computer Graphics International
+        date: 2019
+      - name: Eurographics Workshop on Visual Computing for Biology and Medicine
+        date: 2019
+      - name: EuroVis
+        date: 2019
+      - name: IEEE VIS
+        date: 2019
+      - name: International Conference on Computational Visual Media
+        date: 2019
+      - name: ACM Symposium on Virtual Reality Software and Technology
+        date: 2018
+      - name: Computational Visual Media
+        date: 2018
+      - name: Computer Graphics International
+        date: 2018
+      - name: Eurographics Workshop on Visual Computing for Biology and Medicine
+        date: 2018
+      - name: Pacific Graphics
+        date: 2018
+      - name: ACM SIGGRAPH Asia Symposium on Visualization
+        date: 2017
+      - name: CAD/Graphics
+        date: 2017
+      - name: Computer Graphics International
+        date: 2017
+      - name: EuroVis
+        date: 2017
+      - name: Expressive
+        date: 2017
+      - name: IEEE PacificVis
+        date: 2017
+      - name: Pacific Graphics
+        date: 2017
+      - name: Spring Conference on Computer Graphics
+        date: 2017
+      - name: ACM SIGGRAPH Asia Symposium on Visualization
+        date: 2016
+      - name: ACM SIGGRAPH Asia Technical Briefs & Posters
+        date: 2016
+      - name: Computer Graphics International
+        date: 2016
+      - name: Eurographics
+        date: 2016
+      - name: EuroVis
+        date: 2016
+      - name: Expressive
+        date: 2016
+      - name: IEEE PacificVis
+        date: 2016
+      - name: IEEE Symposium on Biological Data Visualization
+        date: 2016
+      - name: Pacific Graphics
+        date: 2016
+      - name: CAD/Graphics
+        date: 2015
+      - name: Computer Graphics International
+        date: 2015
+      - name: Digital Heritage
+        date: 2015
+      - name: Eurographics
+        date: 2015
+      - name: Eurographics Workshop on Visual Computing for Biology and Medicine
+        date: 2015
+      - name: EuroVis
+        date: 2015
+      - name: Expressive
+        date: 2015
+      - name: IEEE PacificVis
+        date: 2015
+      - name: IEEE Symposium on Biological Data Visualization
+        date: 2015
+      - name: International Conference on Computer Graphics Theory and Applications
+        date: 2015
+      - name: International Symposium on Visual Computing
+        date: 2015
+      - name: Pacific Graphics
+        date: 2015
+      - name: Spring Conference on Computer Graphics
+        date: 2015
+      - name: Computer Graphics International
+        date: 2014
+      - name: Eurographics Workshop on Visual Computing for Biology and Medicine
+        date: 2014
+      - name: Expressive
+        date: 2014
+      - name: IEEE Symposium on Biological Data Visualization
+        date: 2014
+      - name: International Conference on Advances in Computer Entertainment Technology
+        date: 2014
+      - name: International Conference on Computer Graphics Theory and Applications
+        date: 2014
+      - name: International Symposium on Visual Computing
+        date: 2014
+      - name: Pacific Graphics
+        date: 2014
+      - name: SIGRAD
+        date: 2014
+      - name: Computer Graphics International
+        date: 2013
+      - name: Digital Heritage
+        date: 2013
+      - name: Eurographics
+        date: 2013
+      - name: Expressive
+        date: 2013
+      - name: IEEE PacificVis
+        date: 2013
+      - name: IEEE VIS
+        date: 2013
+      - name: International Conference on Advances in Computer Entertainment Technology
+        date: 2013
+      - name: International Conference on Computer Graphics Theory and Applications
+        date: 2013
+      - name: International Symposium on Visual Computing
+        date: 2013
+      - name: SIGRAD
+        date: 2013
+      - name: Computational Aesthetics
+        date: 2012
+      - name: Eurographics
+        date: 2012
+      - name: Eurographics Workshop on Visual Computing for Biology and Medicine
+        date: 2012
+      - name: IEEE PacificVis
+        date: 2012
+      - name: IEEE Symposium on Biological Data Visualization
+        date: 2012
+      - name: IEEE VIS
+        date: 2012
+      - name: International Conference on Advances in Computer Entertainment Technology
+        date: 2012
+      - name: International Conference on Computer Graphics Theory and Applications
+        date: 2012
+      - name: International Symposium on Visual Computing
+        date: 2012
+      - name: Computational Aesthetics
+        date: 2011
+      - name: EuroVis
+        date: 2011
+      - name: IEEE PacificVis
+        date: 2011
+      - name: IEEE VIS
+        date: 2011
+      - name: International Conference on Advances in Computer Entertainment Technology
+        date: 2011
+      - name: International Symposium on Visual Computing
+        date: 2011
+      - name: Computational Aesthetics
+        date: 2010
+      - name: EuroVis
+        date: 2010
+      - name: EuroVis
+        date: 2009
+      - name: IEEE VIS
+        date: 2009
+      - name: Knowledge-Assisted Visualization
+        date: 2008
+
+    Supervised PhD Theses:
+      - name: Philip Berger
+        location: University of Rostock, Germany
+        date: 2026
+        summary: '[Supporting Exploration and Editing for the Visual Analysis of Multivariate Graphs](https://sbruckner.github.io/assets/pdf/Berger-2026-SEE-Thesis.pdf)'
+        highlights:
+          - Co-supervised with Heidrun Schumann
+      - name: Jakub Vašíček
+        location: University of Bergen, Norway
+        date: 2026
+        summary: '[Enabling Haplotype-Aware Proteomic Analysis to Better Connect Human Genomes and Proteomes](https://sbruckner.github.io/assets/pdf/Vasicek-2026-EHP-Thesis.pdf)'
+        highlights:
+          - Co-supervised with Marc Vaudel and Lukas Käll
+      - name: Christoph Schmidt
+        location: University of Rostock, Germany
+        date: 2025
+        summary: '[Characterizing Annotations for Visual Analytics on Clinical Data](https://sbruckner.github.io/assets/pdf/Schmidt-2024-CAV-Thesis.pdf)'
+        highlights:
+          - Co-supervised with Heidrun Schumann
+      - name: Yngve Sekse Kristiansen
+        location: University of Bergen, Norway
+        date: 2023
+        summary: '[Interactive Semantic and Aesthetic Guidance for Multi-View Visualization Design](https://sbruckner.github.io/assets/pdf/Kristiansen-2023-ISA-Thesis.pdf)'
+      - name: Eric Mörth
+        location: University of Bergen, Norway
+        date: 2022
+        summary: '[Scaling Up Medical Visualization: Multi-Modal, Multi-Patient, and Multi-Audience Approaches for Medical Data Exploration, Analysis and Communication](https://sbruckner.github.io/assets/pdf/Moerth-2022-SMV-Thesis.pdf)'
+        highlights:
+          - Co-supervised with Noeska Smit
+      - name: Laura Garrison
+        location: University of Bergen, Norway
+        date: 2022
+        summary: '[From Molecules to the Masses: Visual Exploration, Analysis, and Communication of Human Physiology](https://sbruckner.github.io/assets/pdf/Garrison-2022-MMV-Thesis.pdf)'
+      - name: Thomas Trautner
+        location: University of Bergen, Norway
+        date: 2022
+        summary: '[Visualization Hybridization with Spatialization Cues](https://sbruckner.github.io/assets/pdf/Trautner-2022-VHS-Thesis.pdf)'
+      - name: Fabian Bolte
+        location: University of Bergen, Norway
+        date: 2020
+        summary: '[Visualization Space Exploration: Theoretical and Practical Viewpoints](https://sbruckner.github.io/assets/pdf/Bolte-2020-VSE-Thesis.pdf)'
+      - name: Sergej Stoppel
+        location: University of Bergen, Norway
+        date: 2018
+        summary: '[User-Centric Parameter Specification for Interactive Virtual and Physical Visual Representations](https://sbruckner.github.io/assets/pdf/Stoppel-2018-UPS-Thesis.pdf)'
+        highlights:
+          - EuroVis Best PhD Award 2019
+      - name: Johanna Schmidt
+        location: TU Wien, Austria
+        date: 2016
+        summary: '[Scalable Comparative Visualization: Visual Analysis of Local Features in Different Dataset Ensembles](https://sbruckner.github.io/assets/pdf/Schmidt-2016-SCV-Thesis.pdf)'
+        highlights:
+          - Co-supervised with Eduard Gröller
+      - name: Alexey Karimov
+        location: TU Wien, Austria
+        date: 2016
+        summary: '[Guided Interactive Volume Editing in Medicine](https://sbruckner.github.io/assets/pdf/Karimov-2016-GIV-Thesis.pdf)'
+        highlights:
+          - Co-supervised with Eduard Gröller
+      - name: Peter Mindek
+        location: TU Wien, Austria
+        date: 2015
+        summary: '[Interactive Integrated Exploration and Management of Visualization Parameters](https://sbruckner.github.io/assets/pdf/Mindek-2015-IIE-Thesis.pdf)'

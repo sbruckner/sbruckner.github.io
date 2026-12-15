@@ -1,0 +1,83 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import Badges from './Badges.astro';
+import Authors from './Authors.astro';
+import { getThumbnail } from '../lib/content';
+import type { Publication } from '../lib/bib';
+import { themesOf } from '../lib/themes';
+
+interface Props {
+  pub: Publication;
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { pub, headingLevel: H = 'h3' } = Astro.props;
+const preview = getThumbnail(pub.key);
+const detail = `/publications/${pub.key}/`;
+const search = [
+  pub.titleText,
+  pub.authors.map((a) => `${a.first} ${a.last}`).join(' '),
+  pub.venueName,
+  pub.year,
+  pub.keywords.join(' '),
+  pub.award ?? '',
+  pub.replicability ? 'replicability stamp grsi' : '',
+]
+  .join(' ')
+  .toLowerCase();
+---
+
+<article
+  class="pub"
+  id={pub.key}
+  data-category={pub.category}
+  data-themes={themesOf(pub).join(' ')}
+  data-search={search}
+>
+  <a class="pub-thumb" href={detail} tabindex="-1" aria-hidden="true">
+    {preview ? (
+      <Image src={preview} alt="" width={240} densities={[1, 2]} loading="lazy" />
+    ) : (
+      <span class="pub-thumb-empty" />
+    )}
+  </a>
+  <div class="pub-body">
+    <H class="pub-title">
+      <a href={detail} set:html={pub.title} />
+    </H>
+    <p class="pub-authors">
+      <Authors authors={pub.authors} />
+    </p>
+    <p class="pub-venue">
+      <span set:html={pub.venue} />, {pub.year}
+    </p>
+    <Badges pub={pub} />
+    {pub.note && <p class="pub-note">{pub.note}</p>}
+    <div class="pub-links">
+      {pub.links.map((l) => (
+        <a class="chip" href={l.href}>
+          <Icon name={l.icon} />
+          {l.label}
+        </a>
+      ))}
+      {pub.abstract && (
+        <button class="chip" type="button" data-toggle="abstract" aria-expanded="false">
+          <Icon name="mdi:text-box-outline" />
+          Abstract
+        </button>
+      )}
+      <button class="chip" type="button" data-toggle="bibtex" aria-expanded="false">
+        <Icon name="mdi:format-quote-close" />
+        BibTeX
+      </button>
+    </div>
+    {pub.abstract && <div class="pub-panel" data-panel="abstract" hidden set:html={pub.abstract} />}
+    <div class="pub-panel bibtex" data-panel="bibtex" hidden>
+      <button class="copy" type="button" aria-label="Copy BibTeX">
+        <Icon name="mdi:content-copy" />
+      </button>
+      <pre><code>{pub.bibtex}</code></pre>
+    </div>
+  </div>
+</article>

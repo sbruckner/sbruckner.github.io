@@ -1,0 +1,11 @@
+{
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "[astro]": { "editor.defaultFormatter": "astro-build.astro-vscode" },
+  // BibTeX has no formatter here; keep the file as written
+  "[bibtex]": { "editor.formatOnSave": false },
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.exclude": { "dist": true, ".astro": true },
+  "search.exclude": { "dist": true, ".astro": true, "package-lock.json": true }
+}

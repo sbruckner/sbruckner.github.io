@@ -1,0 +1,197 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Publication from '../../components/Publication.astro';
+import PublicationScripts from '../../components/PublicationScripts.astro';
+import { getPublications } from '../../lib/bib';
+import { themes, themesOf } from '../../lib/themes';
+import { site } from '../../lib/site';
+
+const pubs = getPublications();
+const years = [...new Set(pubs.map((p) => p.year))];
+const count = (c: string) => pubs.filter((p) => p.category === c).length;
+const types = [
+  { id: 'journal', label: 'Journal articles', n: count('journal') },
+  { id: 'conference', label: 'Conference papers', n: count('conference') },
+  { id: 'other', label: 'Other', n: count('other') },
+];
+const topics = themes
+  .map((t) => ({ ...t, n: pubs.filter((p) => themesOf(p).includes(t.id)).length }))
+  .filter((t) => t.n > 0);
+---
+
+<Base title="Publications" description={`Publications by ${site.name}.`}>
+  <header class="page-head">
+    <h1>Publications</h1>
+    <div class="pub-tools">
+      <label class="search">
+        <Icon name="mdi:magnify" />
+        <input type="search" placeholder="Search titles, authors, venues, keywords" aria-label="Search publications" />
+        <kbd title="Press / to search">/</kbd>
+      </label>
+      <div class="views" role="group" aria-label="Layout">
+        <button type="button" class="icon-btn" data-view="list" aria-pressed="true" title="List view">
+          <Icon name="mdi:view-agenda-outline" />
+        </button>
+        <button type="button" class="icon-btn" data-view="grid" aria-pressed="false" title="Gallery view">
+          <Icon name="mdi:view-grid-outline" />
+        </button>
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label" id="type-label">
+        Type
+      </span>
+      <div class="filters" role="group" aria-labelledby="type-label">
+        <button type="button" class="chip" data-type="" aria-pressed="true">
+          All <span class="count" />
+        </button>
+        {types.map((t) => (
+          <button type="button" class="chip" data-type={t.id} aria-pressed="false">
+            {t.label} <span class="count" />
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="filter-row">
+      <span class="filter-label" id="topic-label">
+        Topic
+      </span>
+      <div class="filters" role="group" aria-labelledby="topic-label">
+        <button type="button" class="chip" data-topic="" aria-pressed="true">
+          All <span class="count" />
+        </button>
+        {topics.map((t) => (
+          <button type="button" class="chip" data-topic={t.id} aria-pressed="false">
+            {t.name} <span class="count" />
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="pub-status">
+      <p class="result-count" aria-live="polite"></p>
+      <button type="button" class="clear-filters" hidden>
+        <Icon name="mdi:close" /> Clear filters
+      </button>
+      <nav class="year-index" aria-label="Jump to year">
+        {years.map((y) => (
+          <a href={`#y${y}`}>{y}</a>
+        ))}
+      </nav>
+    </div>
+  </header>
+
+  {years.map((year) => (
+    <section class="year-group" id={`y${year}`}>
+      <h2 class="year">{year}</h2>
+      <div class="pub-list">
+        {pubs
+          .filter((p) => p.year === year)
+          .map((pub) => (
+            <Publication pub={pub} />
+          ))}
+      </div>
+    </section>
+  ))}
+  <PublicationScripts />
+</Base>
+
+<script>
+  const input = document.querySelector<HTMLInputElement>('.search input')!;
+  const entries = [...document.querySelectorAll<HTMLElement>('.year-group .pub')];
+  const groups = [...document.querySelectorAll<HTMLElement>('.year-group')];
+  const typeButtons = [...document.querySelectorAll<HTMLButtonElement>('.filters [data-type]')];
+  const themeButtons = [...document.querySelectorAll<HTMLButtonElement>('.filters [data-topic]')];
+  const views = [...document.querySelectorAll<HTMLButtonElement>('.views [data-view]')];
+  const status = document.querySelector<HTMLElement>('.result-count')!;
+  const clear = document.querySelector<HTMLButtonElement>('.clear-filters')!;
+  const main = document.querySelector<HTMLElement>('main')!;
+  const state = { type: '', theme: '', view: 'list' };
+
+  // one option per row is active ("All" clears that row); search and both rows combine
+  const byType = (el: HTMLElement, type: string) => !type || el.dataset.category === type;
+  const byTheme = (el: HTMLElement, theme: string) => !theme || el.dataset.themes!.split(' ').includes(theme);
+
+  function render() {
+    const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const searched = entries.filter((el) => terms.every((t) => el.dataset.search!.includes(t)));
+    let shown = 0;
+    for (const el of entries) {
+      const ok = searched.includes(el) && byType(el, state.type) && byTheme(el, state.theme);
+      el.hidden = !ok;
+      if (ok) shown++;
+    }
+    for (const g of groups) g.hidden = !g.querySelector('.pub:not([hidden])');
+    for (const a of document.querySelectorAll<HTMLAnchorElement>('.year-index a'))
+      a.classList.toggle('empty', !!document.getElementById(a.hash.slice(1))?.hidden);
+
+    // each count says how many papers that option would show, given the other filters
+    for (const b of typeButtons) {
+      const n = searched.filter((el) => byType(el, b.dataset.type!) && byTheme(el, state.theme)).length;
+      b.querySelector('.count')!.textContent = String(n);
+      b.setAttribute('aria-pressed', String(b.dataset.type === state.type));
+      b.disabled = n === 0 && b.dataset.type !== state.type;
+    }
+    for (const b of themeButtons) {
+      const n = searched.filter((el) => byTheme(el, b.dataset.topic!) && byType(el, state.type)).length;
+      b.querySelector('.count')!.textContent = String(n);
+      b.setAttribute('aria-pressed', String(b.dataset.topic === state.theme));
+      b.disabled = n === 0 && b.dataset.topic !== state.theme;
+    }
+    views.forEach((v) => v.setAttribute('aria-pressed', String(v.dataset.view === state.view)));
+    main.dataset.view = state.view;
+
+    const filtered = terms.length > 0 || !!state.type || !!state.theme;
+    status.textContent = filtered ? `${shown} of ${entries.length} publications` : `${entries.length} publications`;
+    clear.hidden = !filtered;
+
+    // keep the state in the URL so filtered views can be shared
+    const params = new URLSearchParams();
+    if (input.value) params.set('q', input.value);
+    if (state.type) params.set('type', state.type);
+    if (state.theme) params.set('theme', state.theme);
+    if (state.view !== 'list') params.set('view', state.view);
+    history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+  }
+
+  typeButtons.forEach((b) =>
+    b.addEventListener('click', () => {
+      state.type = b.dataset.type!;
+      render();
+    })
+  );
+  themeButtons.forEach((b) =>
+    b.addEventListener('click', () => {
+      state.theme = b.dataset.topic!;
+      render();
+    })
+  );
+  views.forEach((v) =>
+    v.addEventListener('click', () => {
+      state.view = v.dataset.view!;
+      localStorage.setItem('pub-view', state.view);
+      render();
+    })
+  );
+  clear.addEventListener('click', () => {
+    input.value = '';
+    state.type = state.theme = '';
+    render();
+  });
+  input.addEventListener('input', render);
+
+  // "/" focuses the search box
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement !== input) {
+      e.preventDefault();
+      input.focus();
+    }
+  });
+
+  const params = new URLSearchParams(location.search);
+  input.value = params.get('q') ?? '';
+  state.type = params.get('type') ?? '';
+  state.theme = params.get('theme') ?? '';
+  state.view = params.get('view') ?? localStorage.getItem('pub-view') ?? 'list';
+  render();
+</script>

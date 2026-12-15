@@ -1,0 +1,99 @@
+# Site settings: who you are, where you work, and where else to find you.
+
+name: Stefan Bruckner
+role: Visualization Researcher and Professor of Visual Analytics
+description: >-
+  Stefan Bruckner is a visualization researcher and Professor of Visual Analytics
+  at the University of Rostock, Germany.
+
+# shown on the home page and in the footer, from the most to the least specific
+affiliations:
+  - name: Chair of Visual Analytics
+    url: https://vca.informatik.uni-rostock.de/
+  - name: Institute for Visual and Analytic Computing
+    url: https://vac.uni-rostock.de/en/
+  - name: University of Rostock
+    url: https://www.uni-rostock.de/en/
+
+# the site's mark (header and browser tab)
+logo: images/logo-chair-cubes.svg
+portrait: images/portrait.jpg
+
+# profile links; icons come from the iconify sets "mdi" and "academicons"
+links:
+  - { label: Email, url: 'mailto:stefan.bruckner@uni-rostock.de', icon: 'mdi:email-outline' }
+  - {
+      label: Google Scholar,
+      url: 'https://scholar.google.com/citations?user=23uJZDoAAAAJ',
+      icon: 'academicons:google-scholar',
+    }
+  - { label: ORCID, url: 'https://orcid.org/0000-0002-0885-8402', icon: 'academicons:orcid' }
+  - { label: DBLP, url: 'https://dblp.org/pid/80/3704.html', icon: 'academicons:dblp' }
+  - { label: ACM DL, url: 'https://dl.acm.org/profile/81100294147', icon: 'academicons:acm' }
+  - { label: IEEE Xplore, url: 'https://ieeexplore.ieee.org/author/37265895700', icon: 'academicons:ieee' }
+  - { label: LinkedIn, url: 'https://www.linkedin.com/in/bruckner', icon: 'mdi:linkedin' }
+  - { label: YouTube, url: 'https://www.youtube.com/@StefanBruckner', icon: 'mdi:youtube' }
+
+# research themes on the home page and as filters on the publications page;
+# a paper belongs to a theme if its title or keywords contain one of the terms;
+# the description is shown on the home page
+themes:
+  - name: Volume visualization
+    description: 'Rendering and exploring volumetric data, from GPU ray casting to interactive illumination.'
+    terms: [volume, volumetric, raycasting, isosurface]
+  - name: Illustrative visualization
+    description: 'Exploded views, cutaways, ghosting and abstraction: techniques from illustration that reveal what matters.'
+    terms: [illustrat, exploded view, ghost, abstraction, style transfer]
+  - name: Medicine and life sciences
+    description: 'Visual tools for clinical imaging, physiology, proteomics and molecular biology, built with domain experts.'
+    terms:
+      [
+        medical,
+        biomedical,
+        clinical,
+        tumor,
+        cancer,
+        physiolog,
+        neuro,
+        protein,
+        molecul,
+        brain,
+        heart,
+        blood,
+        connectomics,
+        haplotyp,
+      ]
+  - name: Visual analytics and decision making
+    description: 'Exploring parameter spaces, ensembles and preferences to support analysis and decisions.'
+    terms:
+      [
+        visual analytics,
+        visual analysis,
+        decision,
+        preference elicitation,
+        preference function,
+        parameter space,
+        ensemble,
+      ]
+  - name: Visualization design
+    description: 'Charts, layouts and encodings for complex data, and studies of how well they work.'
+    terms:
+      [
+        visualization design,
+        chart,
+        plot,
+        hierarch,
+        high-dimensional,
+        dimensional,
+        multi-view,
+        layout,
+        sonification,
+        visual metaphor,
+        glyph,
+      ]
+  - name: Narrative visualization
+    description: 'Data-driven stories that communicate science and medicine to broad audiences.'
+    terms: [narrative, storytelling, scrollytelling, infographic, visual communication]
+  - name: Immersive and perceptual rendering
+    description: 'Rendering for virtual reality that adapts to how and where people look.'
+    terms: [virtual reality, foveated, immersive, gaze-, perceptual]

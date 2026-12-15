@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import Publication from '../components/Publication.astro';
+import PublicationScripts from '../components/PublicationScripts.astro';
+import { Content as About } from '../../content/about.md';
+import { site } from '../lib/site';
+import { getPublications } from '../lib/bib';
+import { getThumbnail } from '../lib/content';
+import { themes, themesOf } from '../lib/themes';
+import { getNews } from '../lib/news';
+
+const pubs = getPublications();
+const selected = pubs.filter((p) => p.selected);
+
+// research themes; every paper's figure is shown for at most one theme. Smaller themes choose first,
+// preferring selected papers, then papers specific to the theme, then recent ones.
+const FIGURES = 4;
+const themeCards = themes
+  .map((t) => {
+    const matches = pubs.filter((p) => themesOf(p).includes(t.id));
+    return {
+      ...t,
+      matches,
+      count: matches.length,
+      preview: [] as typeof pubs,
+    };
+  })
+  .filter((t) => t.count > 0);
+const used = new Set<string>();
+for (const t of [...themeCards].sort((a, b) => a.count - b.count)) {
+  const rank = (p: (typeof pubs)[number]) => [p.selected ? 0 : 1, themesOf(p).length, -p.year];
+  t.preview = t.matches
+    .filter((p) => getThumbnail(p.key) && !used.has(p.key))
+    .sort((a, b) => {
+      const [x, y] = [rank(a), rank(b)];
+      return x[0] - y[0] || x[1] - y[1] || x[2] - y[2];
+    })
+    .slice(0, FIGURES);
+  t.preview.forEach((p) => used.add(p.key));
+}
+
+// papers, honors, theses and content/news.yaml, newest first
+const news = getNews();
+const newsYears = [...new Set(news.map((n) => n.sortKey.slice(0, 4)))];
+const newsIcon = {
+  paper: 'mdi:file-document-outline',
+  award: 'mdi:trophy-outline',
+  thesis: 'mdi:school-outline',
+  news: 'mdi:bullhorn-outline',
+};
+---
+
+<Base>
+  <section class="hero">
+    <Image class="portrait" src={site.portraitImage} alt={`Portrait of ${site.name}`} width={440} loading="eager" />
+    <div class="hero-text">
+      <h1>{site.name}</h1>
+      <p class="role">{site.role}</p>
+      <ul class="affiliations">
+        {site.affiliations.map((a) => (
+          <li>
+            <a href={a.url}>{a.name}</a>
+          </li>
+        ))}
+      </ul>
+      <ul class="profiles">
+        {site.links.map((l) => (
+          <li>
+            <a href={l.url} title={l.label}>
+              <Icon name={l.icon} />
+              <span>{l.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="home-grid">
+    <section class="prose about">
+      <About />
+    </section>
+    {news.length > 0 && (
+      <aside class="news">
+        <h2>Recent activities</h2>
+        {newsYears.map((y) => (
+          <section>
+            <h3 class="news-year">{y}</h3>
+            <ul>
+              {news
+                .filter((n) => n.sortKey.startsWith(y))
+                .map((n) => (
+                  <li class={`news-${n.kind}`}>
+                    <Icon name={newsIcon[n.kind]} />
+                    <p set:html={n.html} />
+                  </li>
+                ))}
+            </ul>
+          </section>
+        ))}
+      </aside>
+    )}
+  </div>
+
+  <section class="themes">
+    <div class="section-head">
+      <h2>Research themes</h2>
+    </div>
+    <ul class="theme-grid">
+      {themeCards.map((t) => (
+        <li>
+          <a class="theme-card" href={`/publications/?theme=${t.id}`}>
+            <span class="theme-figures">
+              {t.preview.map((p) => (
+                <Image src={getThumbnail(p.key)!} alt="" width={200} densities={[1, 2]} loading="lazy" />
+              ))}
+            </span>
+            <span class="theme-text">
+              <span class="theme-name">{t.name}</span>
+              {t.description && <span class="theme-description">{t.description}</span>}
+              <span class="theme-meta">
+                Papers <Icon name="mdi:arrow-right" />
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="selected">
+    <div class="section-head">
+      <h2>Selected publications</h2>
+      <a class="more" href="/publications/">
+        All publications <Icon name="mdi:arrow-right" />
+      </a>
+    </div>
+    <div class="pub-list">
+      {selected.map((pub) => (
+        <Publication pub={pub} />
+      ))}
+    </div>
+  </section>
+  <PublicationScripts />
+</Base>

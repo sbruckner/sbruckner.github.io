@@ -1,0 +1,29 @@
+// Node.js dev container for the Astro site. Open the folder in the container, then run `npm run dev`.
+{
+  "name": "sbruckner.github.io",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:24",
+  "postCreateCommand": "npm ci --no-audit --no-fund",
+  "forwardPorts": [4321],
+  "portsAttributes": { "4321": { "label": "Astro dev server", "onAutoForward": "openBrowser" } },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "astro-build.astro-vscode",
+        "esbenp.prettier-vscode",
+        "redhat.vscode-yaml"
+      ],
+      "settings": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "editor.formatOnSave": true
+      }
+    }
+  },
+
+  // keep the Claude Code login and settings across container rebuilds
+  "mounts": ["source=claude-code-config,target=/home/node/.claude,type=volume"],
+  "postStartCommand": "sudo chown node:node /home/node/.claude",
+
+  "remoteUser": "node"
+}

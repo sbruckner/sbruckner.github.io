@@ -1,0 +1,26 @@
+---
+// Award and Graphics Replicability Stamp of a publication, as badges.
+import Icon from './Icon.astro';
+import type { Publication } from '../lib/bib';
+
+const { pub } = Astro.props as { pub: Publication };
+---
+
+{(pub.award || pub.replicability) && (
+  <p class="pub-badges">
+    {pub.award && (
+      <span class="pub-badge pub-award">
+        <Icon name="mdi:trophy-outline" /> {pub.award}
+      </span>
+    )}
+    {pub.replicability && (
+      <a
+        class="pub-badge pub-stamp"
+        href={pub.replicability}
+        title="The results of this paper were independently reproduced with its published code (Graphics Replicability Stamp Initiative)"
+      >
+        <Icon name="mdi:check-decagram-outline" /> Graphics Replicability Stamp
+      </a>
+    )}
+  </p>
+)}

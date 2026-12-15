@@ -1,0 +1,77 @@
+// Run with Terminal → Run Task… (Ctrl+Shift+B starts the live preview).
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Preview site (live)",
+      "detail": "npm start: rebuilds on every change and opens the site in the browser",
+      "type": "npm",
+      "script": "start",
+      "isBackground": true,
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": {
+        "owner": "astro",
+        "pattern": { "regexp": "^\\s*(error|Error)\\b.*$" },
+        "background": { "activesBegin": ".", "beginsPattern": "astro\\s+v\\d", "endsPattern": "Local\\s+http" }
+      }
+    },
+    {
+      "label": "Build site",
+      "detail": "npm run build: the production site in dist/, as published",
+      "type": "npm",
+      "script": "build",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Preview built site",
+      "detail": "npm run preview: serves dist/ (run \"Build site\" first)",
+      "type": "npm",
+      "script": "preview",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "astro",
+        "pattern": { "regexp": "^\\s*(error|Error)\\b.*$" },
+        "background": { "activesBegin": ".", "beginsPattern": "astro\\s+v\\d", "endsPattern": "Local\\s+http" }
+      }
+    },
+    {
+      "label": "Thumbnails: render missing",
+      "detail": "npm run thumbnails: renders thumbnails for new papers from their PDFs",
+      "type": "npm",
+      "script": "thumbnails",
+      "problemMatcher": []
+    },
+    {
+      "label": "Thumbnails: choose in browser",
+      "detail": "npm run thumbnails:pick: pick figures for low-resolution thumbnails (Ctrl+C in the terminal to stop)",
+      "type": "npm",
+      "script": "thumbnails:pick",
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Thumbnails: choose for one paper",
+      "detail": "npm run thumbnails -- --pick KEY",
+      "type": "process",
+      "command": "node",
+      "args": ["scripts/thumbnails.mjs", "--pick", "${input:paperKey}"],
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Format files",
+      "detail": "npm run format: Prettier over the whole project",
+      "type": "npm",
+      "script": "format",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "paperKey",
+      "type": "promptString",
+      "description": "Citation key of the paper, e.g. Bruckner-2006-EVV"
+    }
+  ]
+}

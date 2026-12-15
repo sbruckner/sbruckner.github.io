@@ -1,0 +1,126 @@
+---
+// One page per publication, with Google Scholar (Highwire Press) metadata.
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Badges from '../../components/Badges.astro';
+import Authors from '../../components/Authors.astro';
+import PublicationScripts from '../../components/PublicationScripts.astro';
+import { getPublications, authorName, type Publication } from '../../lib/bib';
+import { getThumbnail } from '../../lib/content';
+import { relatedTo } from '../../lib/themes';
+
+export function getStaticPaths() {
+  return getPublications().map((pub) => ({ params: { key: pub.key }, props: { pub } }));
+}
+
+const { pub } = Astro.props as { pub: Publication };
+const preview = getThumbnail(pub.key);
+const related = relatedTo(pub, getPublications());
+const abs = (href: string) => new URL(href, Astro.site).href;
+const venueTag =
+  pub.category === 'journal'
+    ? 'citation_journal_title'
+    : pub.type === 'phdthesis' || pub.type === 'mastersthesis'
+      ? 'citation_dissertation_institution'
+      : 'citation_conference_title';
+const description = (pub.abstract ?? pub.titleText).replace(/<[^>]+>/g, '').slice(0, 300);
+---
+
+<Base title={pub.titleText} description={description}>
+  <Fragment slot="head">
+    <meta name="citation_title" content={pub.titleText} />
+    {pub.authors.map((a) => (
+      <meta name="citation_author" content={authorName(a)} />
+    ))}
+    <meta name="citation_publication_date" content={String(pub.year)} />
+    {pub.venueName && <meta name={venueTag} content={pub.venueName} />}
+    {pub.volume && <meta name="citation_volume" content={pub.volume} />}
+    {pub.number && <meta name="citation_issue" content={pub.number} />}
+    {pub.pages && <meta name="citation_firstpage" content={pub.pages.first} />}
+    {pub.pages?.last && <meta name="citation_lastpage" content={pub.pages.last} />}
+    {pub.doi && <meta name="citation_doi" content={pub.doi} />}
+    {pub.pdf && <meta name="citation_pdf_url" content={abs(pub.pdf)} />}
+  </Fragment>
+
+  <article class="paper">
+    <a class="back" href={`/publications/#${pub.key}`}>
+      <Icon name="mdi:arrow-left" /> All publications
+    </a>
+    <div class="paper-head">
+      <div>
+        <h1 set:html={pub.title} />
+        <p class="pub-authors">
+          <Authors authors={pub.authors} />
+        </p>
+        <p class="pub-venue">
+          <span set:html={pub.venue} />, {pub.year}
+        </p>
+        <Badges pub={pub} />
+        {pub.note && <p class="pub-note">{pub.note}</p>}
+
+        <div class="pub-links">
+          {pub.links.map((l) => (
+            <a class="chip" href={l.href}>
+              <Icon name={l.icon} />
+              {l.label}
+            </a>
+          ))}
+        </div>
+      </div>
+      {preview && (
+        <div class="pub-thumb">
+          <Image src={preview} alt="" width={416} densities={[1, 2]} loading="eager" />
+        </div>
+      )}
+    </div>
+
+    {pub.abstract && (
+      <section>
+        <h2>Abstract</h2>
+        <div class="prose" set:html={pub.abstract} />
+      </section>
+    )}
+
+    {pub.keywords.length > 0 && (
+      <ul class="keywords">
+        {pub.keywords.map((k) => (
+          <li>
+            <a class="chip" href={`/publications/?q=${encodeURIComponent(k)}`}>
+              {k}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+
+    <section>
+      <h2>BibTeX</h2>
+      <div class="pub-panel bibtex">
+        <button class="copy" type="button" aria-label="Copy BibTeX">
+          <Icon name="mdi:content-copy" />
+        </button>
+        <pre><code>{pub.bibtex}</code></pre>
+      </div>
+    </section>
+    {related.length > 0 && (
+      <section>
+        <h2>Related</h2>
+        <ul class="related">
+          {related.map((r) => (
+            <li>
+              <a href={`/publications/${r.key}/`}>
+                {getThumbnail(r.key) && (
+                  <Image src={getThumbnail(r.key)!} alt="" width={240} densities={[1, 2]} loading="lazy" />
+                )}
+                <span class="related-title" set:html={r.title} />
+                <span class="related-year">{r.year}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </article>
+  <PublicationScripts />
+</Base>
