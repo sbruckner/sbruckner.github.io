@@ -99,6 +99,54 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
         document.documentElement.dataset.theme = next;
         localStorage.setItem('theme', next);
       });
+
+      // Links within a page glide to their target. This is done here rather than with CSS scroll-behavior:
+      // the browser's own smooth scrolling gives way to any wheel event, and many mice keep sending small ones
+      // after a click, which made the page stop or jump somewhere else.
+      const root = document.documentElement;
+      const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let gliding = 0; // animation frame, 0 when not gliding
+      const swallow = (e: Event) => gliding && e.preventDefault();
+      addEventListener('wheel', swallow, { passive: false });
+      addEventListener('touchmove', swallow, { passive: false });
+      const stop = () => {
+        cancelAnimationFrame(gliding);
+        gliding = 0;
+      };
+      addEventListener('keydown', stop);
+      addEventListener('pointerdown', stop);
+
+      /** Scroll position at which the browser shows an element when its #id is in the URL. */
+      const restingY = (el: Element) =>
+        Math.min(
+          scrollY + el.getBoundingClientRect().top - (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0),
+          root.scrollHeight - innerHeight
+        );
+
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const link = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+        const target = link?.hash && document.getElementById(decodeURIComponent(link.hash.slice(1)));
+        if (!link || !target) return;
+        e.preventDefault();
+        stop();
+        const startY = scrollY;
+        const duration = reduceMotion.matches ? 0 : Math.min(700, 250 + Math.abs(restingY(target) - startY) / 20);
+        const start = performance.now();
+        const frame = (now: number) => {
+          const t = duration ? Math.min((now - start) / duration, 1) : 1;
+          const ease = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+          // the target is measured again in every frame, so the glide ends on it even if the layout shifts
+          scrollTo({ top: startY + (restingY(target) - startY) * ease, behavior: 'instant' });
+          if (t < 1) gliding = requestAnimationFrame(frame);
+          else {
+            gliding = 0;
+            // set the URL (and :target) last; the browser then scrolls to where the glide already is
+            if (location.hash !== link.hash) location.hash = link.hash;
+          }
+        };
+        gliding = requestAnimationFrame(frame);
+      });
     </script>
   </body>
 </html>

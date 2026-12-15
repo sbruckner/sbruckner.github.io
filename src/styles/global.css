@@ -1339,8 +1339,7 @@ main[data-view='grid'] .pub-badge {
   border-radius: var(--radius);
 }
 
-/* links jump to a section without animating (long smooth scrolls get cut short by wheel or trackpad input);
-   the heading of the section jumped to lights up briefly so the eye finds it */
+/* the heading of a section reached through a link lights up briefly so the eye finds it */
 @media (prefers-reduced-motion: no-preference) {
   .cv-section:target h2 {
     animation: target-flash 1.2s ease-out;

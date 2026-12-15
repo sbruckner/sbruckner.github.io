@@ -151,8 +151,8 @@ const stats = [
     highlight(a.hash.slice(1));
     jumping = true;
     const done = () => (jumping = false);
-    addEventListener('scrollend', done, { once: true });
-    setTimeout(done, 1500); // no scrollend if the page did not move
+    addEventListener('hashchange', done, { once: true }); // the glide sets the URL when it arrives
+    setTimeout(done, 1200); // no hashchange if the link was already the current one
   });
   const observer = new IntersectionObserver(
     (entries) => {
