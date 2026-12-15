@@ -11,6 +11,7 @@
 // Each entry in content/papers/thumbnails.yaml says which part of which page becomes the thumbnail:
 //   Bruckner-2006-EVV: { page: 2, box: [0.69, 0.06, 0.89, 0.22] }
 // box is [left, top, right, bottom] as fractions of the page; a box that is not square is centered on white.
+// Text of the paper reaching into the box (captions, cut-off lines, body text) is removed; keepText: true keeps it.
 // Adjust an entry and re-run the script with that key to change a thumbnail.
 // A thumbnail without an entry (e.g. one made from another image with --pick) is never overwritten.
 import fs from 'node:fs';
@@ -45,7 +46,11 @@ const DEFAULT_HEADER = `# Which part of which PDF page becomes a paper's thumbna
 const header = (fs.existsSync(SPECS) && fs.readFileSync(SPECS, 'utf8').match(/^(#.*\n)*/)[0]) || DEFAULT_HEADER;
 const fraction = z.number().min(0).max(1);
 const entrySchema = z
-  .strictObject({ page: z.int().min(1), box: z.tuple([fraction, fraction, fraction, fraction]) })
+  .strictObject({
+    page: z.int().min(1),
+    box: z.tuple([fraction, fraction, fraction, fraction]),
+    keepText: z.boolean().optional(), // true: do not remove caption and body text from the thumbnail
+  })
   .refine(
     ({ box: [x0, y0, x1, y1] }) => x0 < x1 && y0 < y1,
     'box must be [left, top, right, bottom] with left < right and top < bottom'
@@ -100,8 +105,40 @@ function propose(doc) {
   return best && { page: best.page, box: best.box };
 }
 
-/** Renders a box of a page (fractions [left, top, right, bottom]) so that its longer side is `size` pixels. */
-function renderBox(doc, { page: n, box }, size) {
+/**
+ * Lines of the paper's text (not of the figure) that reach into a box of a page, as rectangles in page coordinates:
+ * lines cut off by the box, captions ("Fig. 3", "Table 1"), lines in the body font, and long lines in body-text size.
+ */
+function strayText(page, [x0, y0, x1, y1]) {
+  const lines = JSON.parse(page.toStructuredText('preserve-whitespace').asJSON())
+    .blocks.filter((b) => b.type === 'text')
+    .flatMap((b) => b.lines);
+  // body text: the font and size most of the page's characters have
+  const chars = new Map();
+  for (const { font, text } of lines) {
+    const k = `${font.name}|${font.size}`;
+    chars.set(k, (chars.get(k) ?? 0) + text.length);
+  }
+  const [bodyFont, bodySize] = ([...chars].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '|0').split('|');
+  const body = Number(bodySize);
+  const slack = 1; // points
+  return lines
+    .filter(({ bbox: { x, y, w, h } }) => x < x1 && x + w > x0 && y < y1 && y + h > y0)
+    .filter(({ bbox: { x, y, w, h }, text, font }) => {
+      const cut = x < x0 - slack || x + w > x1 + slack || y < y0 - slack || y + h > y1 + slack;
+      const caption = /^\s*(fig(ure)?|table)\.?\s*\d/i.test(text);
+      const prose = text.trim().length >= 40 && font.size >= 0.9 * body;
+      const bodyText = font.name === bodyFont && Math.abs(font.size - body) < 0.5;
+      return cut || caption || prose || bodyText;
+    })
+    .map(({ bbox: { x, y, w, h } }) => [x - slack, y - slack, x + w + slack, y + h + slack]);
+}
+
+/**
+ * Renders a box of a page (fractions [left, top, right, bottom]) so that its longer side is `size` pixels.
+ * Unless keepText is set, text of the paper that reaches into the box is removed and the white margin it leaves trimmed.
+ */
+async function renderBox(doc, { page: n, box, keepText }, size) {
   if (n > doc.countPages()) throw new Error(`page ${n} does not exist (the PDF has ${doc.countPages()} pages)`);
   const page = doc.loadPage(n - 1);
   const [px0, py0, px1, py1] = page.getBounds();
@@ -114,7 +151,26 @@ function renderBox(doc, { page: n, box }, size) {
   const device = new mupdf.DrawDevice(mupdf.Matrix.scale(zoom, zoom), pixmap);
   page.run(device, mupdf.Matrix.identity);
   device.close();
-  return Buffer.from(pixmap.asPNG());
+  const png = Buffer.from(pixmap.asPNG());
+  const stray = keepText ? [] : strayText(page, [x0, y0, x1, y1]);
+  if (!stray.length) return png;
+  const rects = stray
+    .map(([a, b, c, d]) => {
+      const [rx, ry] = [a * zoom - bbox[0], b * zoom - bbox[1]];
+      return `<rect x="${rx}" y="${ry}" width="${(c - a) * zoom}" height="${(d - b) * zoom}" fill="#fff"/>`;
+    })
+    .join('');
+  const [w, h] = [bbox[2] - bbox[0], bbox[3] - bbox[1]];
+  const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">${rects}</svg>`);
+  const cleaned = await sharp(png)
+    .composite([{ input: svg }])
+    .png()
+    .toBuffer();
+  try {
+    return await sharp(cleaned).trim({ background: '#ffffff', threshold: 8 }).png().toBuffer();
+  } catch {
+    return cleaned; // nothing but white is left: keep the box as it is
+  }
 }
 
 /** A square SIZE×SIZE WebP of an image; a non-square image is centered on white. */
@@ -159,7 +215,7 @@ async function batch() {
       console.log(`${key}: proposed page ${spec.page}, box [${spec.box.join(', ')}]; please check the result`);
     }
     try {
-      const out = await write(key, square(renderBox(doc, specs[key], SIZE)));
+      const out = await write(key, square(await renderBox(doc, specs[key], SIZE)));
       console.log(`${key}: ${path.relative(ROOT, out)}`);
     } catch (e) {
       console.error(`${key}: ${e.message}`);
@@ -254,15 +310,15 @@ async function picker() {
       }
       if (p[2] === 'page') {
         const n = Number(p[4]);
-        return image(res, renderBox(doc(key), { page: n, box: [0, 0, 1, 1] }, 1400));
+        return image(res, await renderBox(doc(key), { page: n, box: [0, 0, 1, 1], keepText: true }, 1400));
       }
       if (p[2] === 'crop') {
         const spec = entrySchema.parse(JSON.parse(url.searchParams.get('spec')));
-        return image(res, renderBox(doc(key), spec, 360));
+        return image(res, await renderBox(doc(key), spec, 360));
       }
       if (p[2] === 'save' && req.method === 'POST') {
         const spec = entrySchema.parse(JSON.parse(await body(req)));
-        await write(key, square(renderBox(doc(key), spec, SIZE)));
+        await write(key, square(await renderBox(doc(key), spec, SIZE)));
         specs[key] = spec;
         saveSpecs();
         console.log(`${key}: page ${spec.page}, box [${spec.box.join(', ')}]`);
