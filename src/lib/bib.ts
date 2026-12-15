@@ -5,7 +5,7 @@
 //   KEY.png|jpg       its thumbnail
 //   KEY-Poster.pdf    a poster (optional)
 // Optional BibTeX fields:
-//   video, code       URLs
+//   video, code, demo URLs (demo: an interactive demo, e.g. in the browser)
 //   supp              URL, or a file name in content/papers/
 //   pdf               URL, to link a PDF hosted elsewhere
 //   selected = {true} paper is listed on the home page
@@ -64,6 +64,7 @@ const INTERNAL = new Set([
   'video',
   'vid',
   'code',
+  'demo',
   'selected',
   'bibtex_show',
   'project',
@@ -212,6 +213,7 @@ export function getPublications(): Publication[] {
     if (pdf) links.push({ label: 'PDF', href: pdf, icon: 'mdi:file-pdf-box' });
     if (doi) links.push({ label: 'DOI', href: `https://doi.org/${doi}`, icon: 'mdi:link-variant' });
     if (f.video) links.push({ label: 'Video', href: str(f.video)!, icon: 'mdi:play-circle-outline' });
+    if (f.demo) links.push({ label: 'Demo', href: str(raw.get(e.key)?.demo)!, icon: 'mdi:gesture-tap' });
     if (f.code) links.push({ label: 'Code', href: str(f.code)!, icon: 'mdi:code-tags' });
     if (supp) links.push({ label: 'Supplement', href: supp, icon: 'mdi:paperclip' });
     if (poster) links.push({ label: 'Poster', href: poster, icon: 'mdi:presentation' });

@@ -35,7 +35,7 @@ add its old name to `content/old-pdf-names.yaml` so links to it keep working.
    (by default only those with a low-resolution thumbnail). The entries in `thumbnails.yaml` (`page`, and `box` = [left, top, right, bottom] as
    fractions of the page) can also be edited by hand; then run `npm run thumbnails -- KEY`. A thumbnail without an
    entry (a hand-made `KEY.png`/`KEY.jpg`/`KEY.webp`) is never overwritten.
-4. Optional fields: `video`, `code` (URLs), `supp` (file name in `content/papers` or URL),
+4. Optional fields: `video`, `code`, `demo` (URLs; `demo` is an interactive demo), `supp` (file name in `content/papers` or URL),
    `pdf` (only for an external URL), `selected = {true}` (shown on the home page),
    `note` (an award like "Best Paper Award at …" gets a badge), `replicability` (link to the paper's entry at
    [replicabilitystamp.org](https://www.replicabilitystamp.org/); shows a Graphics Replicability Stamp badge).
