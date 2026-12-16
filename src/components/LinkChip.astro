@@ -1,0 +1,28 @@
+---
+// One link of a publication as a chip. Several URLs of one kind (videos, demos) share one chip:
+// "Video 1" opens the first, the numbers after it open the others.
+import Icon from './Icon.astro';
+import type { Publication } from '../lib/bib';
+
+const { link } = Astro.props as { link: Publication['links'][number] };
+const more = link.more ?? [];
+---
+
+{more.length ? (
+  <span class="chip chip-multi">
+    <a href={link.href}>
+      <Icon name={link.icon} />
+      {link.label} 1
+    </a>
+    {more.map((href, i) => (
+      <a href={href} aria-label={`${link.label} ${i + 2}`}>
+        {i + 2}
+      </a>
+    ))}
+  </span>
+) : (
+  <a class="chip" href={link.href}>
+    <Icon name={link.icon} />
+    {link.label}
+  </a>
+)}

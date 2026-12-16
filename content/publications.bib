@@ -22,7 +22,6 @@
   pages       = {8111--8125},
   abstract    = {Supporting decision-making is a central goal in visualization research, yet evaluating how effectively visualizations aid decision tasks remains difficult. Objective metrics for decision quality as a baseline for comparative evaluations are rare, with previous work proposing the consistency between a decision made and self-reported subjective preferences. However, the impact of preference elicitation design on such metrics is not well understood. Our focus is therefore on understanding how elicitation methods shape the sensitivity of decision quality metrics, not on comparing visualization techniques themselves. We report a preregistered study with 548 participants examining how varying the expressiveness of preference elicitation affects the sensitivity of choice consistency metrics when comparing parallel coordinates and tabular visualizations. Our baseline condition replicates a previous study using simple preference elicitation with significantly more participants and confirms its inconclusive findings that suggest a comparable performance of parallel coordinates and tabular visualization for the tested decision task. We further test two additional conditions to investigate if more expressive preference elicitation increases the metric's sensitivity. Our results suggest that more expressive elicitation may improve sensitivity in detecting performance differences, but further increases offer no clear additional benefit in our study. We observed these sensitivity differences even though the experimental setup, with its comparable baseline performances, was not optimized for detecting visualization performance differences. Our results provide initial evidence that elicitation design can affect the informational value of decision-centric visualization studies, informing both the development of metrics and the interpretation of comparative studies.},
   doi         = {10.1109/TVCG.2026.3705568},
-  code        = {https://github.com/lcibulski/decision-study-supplementals},
   replicability = {https://www.replicabilitystamp.org/index.html#https-github-com-lcibulski-decision-study-supplementals},
   keywords    = {decision making, preference elicitation, parallel coordinates, user study},
   supp        = {https://github.com/lcibulski/decision-study-supplementals},
@@ -55,6 +54,7 @@
   doi         = {10.2312/evs.20261003},
   keywords    = {decision support, preference elicitation, visual analytics, dashboard},
   selected    = {true},
+  demo        = {https://vca.informatik.uni-rostock.de/~lcibulski/public/preference-curves/},
 }
 
 @inproceedings{Cibulski-2025-TUD,
@@ -69,6 +69,7 @@
   keywords    = {decision making, visualization, task characterization},
   note        = {Best Short Paper Honorable Mention at IEEE VIS 2025},
   selected = {true},
+  talk        = {https://youtu.be/LzapyJvE_UY?t=1601},
 }
 
 @inproceedings{Zimmermann-2025-MPC,
@@ -83,6 +84,7 @@
   demo        = {https://ezimmermann.de/demos/multiFocusProbes.html},
   keywords    = {navigation, deformation, immersive visualization, network data},
   selected    = {true},
+  talk        = {https://youtu.be/02WpqQypVig?t=2754},
 }
 
 @Article{Vasicek-2025-PEV,
@@ -98,6 +100,7 @@
   doi      = {10.1109/MCG.2025.3581736},
   keywords = {haplotypes, proteomics, bioinformatics, data visualization},
   selected = {true},
+  code     = {https://github.com/ProGenNo/ProHapExplorer},
 }
 
 @inproceedings{Cibulski-2025-VAT,
@@ -110,6 +113,8 @@
   keywords    = {visual analytics, cell signaling, simulation, parallel coordinates},
   note        = {Best Short Paper Award at VCBM 2025},
   selected = {true},
+  video       = {https://www.cibulski.eu/publications/chub-25/Video.mp4},
+  demo        = {https://vca.informatik.uni-rostock.de/~lcibulski/public/pavedjs-time/},
 }
 
 
@@ -128,6 +133,7 @@
   url         = {http://archive.bridgesmathart.org/2025/bridges2025-373.html},
   abstract    = {The Mandelbrot set, named after Benoit Mandelbrot, led to a broad range of research aswell as inspiring and appealing results. Even though there is no analogue description in 3-space, several extensions were considered. In this article, we recall the spherical representation and discuss a possible reformulation of trigonometric functions to improve the rendering performance. Afterwards, we set up a multiplication in 3-space, motivated by the cross product and its relation to differential forms. These provide the possibility to choose two functions as coefficients to achieve a varying multiplication in space, which we experimentally investigate using two iteration schemes and several function pairs. Finally, we turn to Julia sets, which can be achieved due to a minor change in the usual Mandelbrot iteration scheme and we explore examples w.r.t. function and constant choices.},
   keywords    = {fractals, Mandelbrot set, visualization, 3D},
+  code        = {https://github.com/e-zimmermann/vractal-explorer},
 }
 
 @article{Bludau-2025-FRI,
@@ -142,6 +148,7 @@
   keywords = {unfolding, interaction, visualization, focus+context},
   doi = {10.1111/cgf.70152},
   abstract = {Abstract Revealing relevant information on demand is an essential requirement for visual data exploration. In this state-of-the-art report, we review and classify techniques that are inspired by the physical metaphor of un/folding to reveal relevant information or, conversely, to reduce irrelevant information in data visualizations. Similar to focus+context approaches, un/foldable visualizations transform the visual data representation, often between different granularities, in an integrated manner while preserving the overall context. This typically involves switching between different visibility states of data elements or adjusting the graphical abstraction linked by gradual display transitions. We analyze a literature corpus of 101 visualization techniques specifically with respect to their use of the un/folding metaphor. In particular, we consider the type of data, the focus scope and the effect scope, the number of un/folding states, the transformation type, and the controllability and interaction directness of un/folding. The collection of un/foldables is available as an online catalog that includes classic focus+context, semantic zooming, and multi-scale visualizations as well as contemporary un/foldable visualizations. From our literature analysis, we further extract families of un/folding techniques, summarize empirical findings to date, and identify promising research directions for un/foldable data visualization.},
+  demo   = {https://uclab.fh-potsdam.de/unfoldables/},
 }
 
 @Article{Pokojna-2025-LIT,
@@ -159,6 +166,10 @@
   replicability = {https://www.replicabilitystamp.org/index.html#https-github-com-lauragarrison87-metaphortool},
   keywords = {infographics, visual communication, linguistics},
   selected = {true},
+  demo     = {https://lauragarrison87.github.io/metaphorTool/},
+  supp     = {https://osf.io/8xrjm/},
+  talk     = {https://youtu.be/GmSnZQ8onkA?t=1510},
+  video    = {https://youtu.be/vydQsSgBECk},
 }
 
 @Article{Vasicek-2025-PEH,
@@ -173,6 +184,7 @@
   abstract = {Amid the advances in genomics, the availability of large reference panels of human haplotypes is key to account for human diversity within and across populations. However, mass spectrometry-based proteomics does not benefit from this information. To address this gap, we introduce ProHap, a Python-based tool that constructs protein sequence databases from phased genotypes of reference panels. ProHap enables researchers to account for haplotype diversity in proteomic searches.},
   doi      = {10.1038/s41592-024-02506-0},
   keywords = {bioinformatics, proteogenomics},
+  code     = {https://github.com/ProGenNo/ProHap},
 }
 
 @InProceedings{Bru-2023-LHI,
@@ -185,6 +197,8 @@
   abstract  = {Describing the myriad biological processes occurring in living beings over time, the science of physiology is complex and critical to our understanding of how life works. Physiology spans many spatio-temporal scales to combine and bridge from the basic sciences (biology, physics, and chemistry) to medicine. Recent years have seen an explosion of new and finer-grained experimental and acquisition methods to characterize these data. The volume and complexity of these data necessitate effective visualizations to complement standard analysis practice. Visualization approaches must carefully consider and be adaptable to the user’s main task, be it exploratory, analytical, or communication-oriented. This research contributes to the areas of theory, empirical findings, methods, applications, and research replicability in visualizing physiology. Our overarching theme is the cross-disciplinary application of medical illustration and visualization techniques to address challenges in exploring, analyzing, and communicating aspects of human physiology to audiences with differing expertise.},
   doi       = {10.1109/VIS54172.2023.00046},
   keywords  = {accessibility, sonification, interaction, line charts},
+  code      = {https://github.com/Egglis/LineHarp},
+  video     = {https://youtu.be/nqrujOsrmyI},
 }
 
 
@@ -238,6 +252,7 @@
   abstract   = {Authors use various media formats to convey disease information to a broad audience, from articles and videos to interviews or documentaries. These media often include human characters, such as patients or treating physicians, who are involved with the disease. While artistic media, such as hand-crafted illustrations and animations are used for health communication in many cases, our goal is to focus on data-driven visualizations. Over the last decade, narrative visualization has experienced increasing prominence, employing storytelling techniques to present data in an understandable way. Similar to classic storytelling formats, narrative medical visualizations may also take a human character-centered design approach. However, the impact of this form of data communication on the user is largely unexplored. This study investigates the protagonist's influence on user experience in terms of engagement, identification, self-referencing, emotional response, perceived credibility, and time spent in the story. Our experimental setup utilizes a character-driven story structure for disease stories derived from Joseph Campbell's Hero's Journey. Using this structure, we generated three conditions for a cerebral small vessel disease story that vary by their protagonist: (1) a patient, (2) a physician, and (3) a base condition with no human protagonist. These story variants formed the basis for our hypotheses on the effect of a human protagonist in disease stories, which we evaluated in an online study with 30 participants. Our findings indicate that a human protagonist exerts various influences on the story perception and that these also vary depending on the type of protagonist.},
   doi        = {10.1111/cgf.14817},
   keywords   = {storytelling, narrative visualization, study},
+  demo       = {https://visualstories.cs.ovgu.de/studies/characters/},
 }
 
 @Article{Mittenentzwei-2023-IUB,
@@ -251,6 +266,7 @@
   abstract = {In this study, we explore the impact of genre and navigation on user comprehension, preferences, and behaviors when experiencing data-driven disease stories. Our between-subject study (n=85) evaluated these aspects in-the-wild, with results pointing towards some general design considerations to keep in mind when authoring data-driven disease stories. Combining storytelling with interactive new media techniques, narrative medical visualization is a promising approach to communicating topics in medicine to a general audience in an accessible manner. For patients, visual storytelling may help them to better understand medical procedures and treatment options for more informed decision-making, boost their confidence and alleviate anxiety, and promote stronger personal health advocacy. Narrative medical visualization provides the building blocks for producing data-driven disease stories, which may be presented in several visual styles. These different styles correspond to different narrative genres, e.g., a Slideshow. Narrative genres can employ different navigational approaches. For instance, a Slideshow may rely on click interactions to advance through a story, while Scrollytelling typically uses vertical scrolling for navigation. While a common goal of a narrative medical visualization is to encourage a particular behavior, e.g., quitting smoking, it is unclear to what extent the choice of genre influences subsequent user behavior. Our study opens a new research direction into choice of narrative genre on user preferences and behavior in data-driven disease stories.},
   doi      = {10.1016/j.cag.2023.06.011},
   keywords = {narrative visualization, storytelling, scrollytelling, medical, study},
+  demo     = {https://visualstories.cs.ovgu.de/index-en.html},
 }
 
 @Article{Moerth-2023-SIV,
@@ -266,6 +282,10 @@
   doi      = {10.1109/TVCG.2022.3205769},
   keywords = {scrollytelling, storytelling, narrative visualization, authoring},
   project  = {ttmedvis},
+  demo     = {https://ericmoerthvis.github.io/ScrollyVis/AdditionalMaterials/,https://ericmoerthvis.github.io/ScrollyVis/UnearthingTheTruth/,https://ericmoerthvis.github.io/ScrollyVis/polarBear/,https://ericmoerthvis.github.io/ScrollyVis/AStoryAboutTheWeather/,https://ericmoerthvis.github.io/ScrollyVis/AnatomyEducation/,https://ericmoerthvis.github.io/ScrollyVis/CurseOfTheMummy/},
+  code     = {https://github.com/EricMoerthVis/ScrollyVis},
+  talk     = {https://youtu.be/QlZsUpFo6rg},
+  video    = {https://youtu.be/GEc4BQGQKRE},
 }
 
 @Article{Vasicek-2023-FHS,
@@ -277,6 +297,7 @@
   abstract = {The nonrandom distribution of alleles of common genomic variants produces haplotypes, which are fundamental in medical and population genetic studies. Consequently, protein-coding genes with different co-occurring sets of alleles can encode different amino acid sequences: protein haplotypes. These protein haplotypes are present in biological samples and detectable by mass spectrometry, but they are not accounted for in proteomic searches. Consequently, the impact of haplotypic variation on the results of proteomic searches and the discoverability of peptides specific to haplotypes remain unknown. Here, we study how common genetic haplotypes influence the proteomic search space and investigate the possibility to match peptides containing multiple amino acid substitutions to a publicly available data set of mass spectra. We found that for 12.42% of the discoverable amino acid substitutions encoded by common haplotypes, 2 or more substitutions may co-occur in the same peptide after tryptic digestion of the protein haplotypes. We identified 352 spectra that matched to such multivariant peptides, and out of the 4,582 amino acid substitutions identified, 6.37% were covered by multivariant peptides. However, the evaluation of the reliability of these matches remains challenging, suggesting that refined error rate estimation procedures are needed for such complex proteomic searches. As these procedures become available and the ability to analyze protein haplotypes increases, we anticipate that proteomics will provide new information on the consequences of common variation, across tissues and time.},
   doi      = {10.1093/gigascience/giad093},
   keywords = {proteogenomics, haplotype , protein, bioinformatics, post-translational modification},
+  code     = {https://github.com/ProGenNo/FindingHaploSignatures},
 }
 
 @Article{Meuschke-2022-NMV,
@@ -293,6 +314,7 @@
   keywords = {narrative visualization, storytelling, medical},
   project  = {VIDI},
   url      = {https://www.sciencedirect.com/science/article/pii/S009784932200139X},
+  demo     = {https://vis.uni-jena.de/Test/Narrative/index_eng.html},
 }
 
 @InProceedings{Eichner-2022-MMI,
@@ -322,6 +344,7 @@
   issn      = {2070-5786},
   keywords  = {case study, narrative visualization, storytelling, medical},
   project   = {ttmedvis},
+  demo      = {https://visualstories.cs.ovgu.de/stories/bav-en/},
 }
 
 @InProceedings{Trautner-2022-HPV,
@@ -366,6 +389,7 @@
   doi       = {10.1145/3554944.3554958},
   keywords  = {imaging, multi-parametric, clustering, visual exploration},
   project   = {ttmedvis},
+  video     = {https://vis.uib.no/wp-content/papercite-data/vids/ICEVis.mp4},
 }
 
 @Misc{Garrison-2022-TPB,
@@ -387,6 +411,8 @@
   month        = oct,
   abstract     = {A key goal in the analysis of proteomics data is to compare chemical modifications occurring on different residues in a protein sequence between human and animal models to assess the suitability of animal models for drug development. Differences in modification patterns between mouse and human protein variants may also indicate evolutionary pressures to preserve functional regions distributed along the protein sequence. However, comparing and contrasting the many possible patterns of modifications is a significant challenge in visualizing proteomics data. For this year's Bio+MedVis Protein Beasts Challenge, we propose an exploratory interface for pattern discovery. Results from data-driven pattern detectors are displayed using an animation metaphor that is suitable for both comparing and contrasting tasks. In addition, we propose a novel, compact steel-drum like pattern selector component that abstracts from the details of the analysis method and focuses instead on the more playful aspects of an exploratory data analysis that favors instant gratification.},
   keywords     = {biomedical visualization, proteomics, animation, treemaps},
+  code         = {https://github.com/mmiv-center/human-mouse-hybrids},
+  demo         = {https://mmiv-center.github.io/human-mouse-hybrids/},
 }
 
 @Article{Garrison-2022-CBP,
@@ -418,6 +444,8 @@
   keywords  = {physiology, multiscale, star, survey, trends},
   project   = {VIDI},
   publisher = {The Eurographics Association and John Wiley & Sons Ltd.},
+  demo      = {https://lauragarrison87.github.io/star.web/},
+  code      = {https://github.com/lauragarrison87/star.web},
 }
 
 @Article{Kristiansen-2022-SSG,
@@ -434,6 +462,7 @@
   keywords = {tabular data, guidelines, mixed initiative human-machine analysis, coordinated and multiple views},
   project  = {MetaVis,VIDI},
   selected = {true},
+  video    = {https://vis.uib.no/wp-content/papercite-data/vids/Kristiansen-2021-SSG.mp4},
 }
 
 @InProceedings{Garrison-2021-EPP,
@@ -444,10 +473,11 @@
   month     = sep,
   pages     = {1--12},
   abstract  = {The visual communication of biomedical processes draws from diverse techniques in both visualization and biomedical illustration. However, matching these techniques to their intended audience often relies on practice-based heuristics or narrow-scope evaluations. We present an exploratory study of the criteria that audiences use when evaluating a biomedical process visualization targeted for communication. Designed over a series of expert interviews and focus groups, our study focuses on common communication scenarios of five well-known biomedical processes and their standard visual representations. We framed these scenarios in a survey with participant expertise spanning from minimal to expert knowledge of a given topic. Our results show frequent overlap in abstraction preferences between expert and non-expert audiences, with similar prioritization of clarity and the ability of an asset to meet a given communication objective. We also found that some illustrative conventions are not as clear as we thought, e.g., glows have broadly ambiguous meaning, while other approaches were unexpectedly preferred, e.g., biomedical illustrations in place of data-driven visualizations. Our findings suggest numerous opportunities for the continued convergence of visualization and biomedical illustration techniques for targeted visualization design.},
-  code      = {https://github.com/lauragarrison87/Biomedical_Process_Vis},
+  supp      = {https://github.com/lauragarrison87/Biomedical_Process_Vis},
   doi       = {10.2312/vcbm.20211339},
   keywords  = {biomedical illustration, visual communication, survey},
   project   = {VIDI,ttmedvis},
+  demo      = {https://public.tableau.com/app/profile/biomedsurvey2021},
 }
 
 @Article{Bolte-2021-SVM,
@@ -466,6 +496,8 @@
   project  = {MetaVis},
   url      = {https://arxiv.org/pdf/2002.03891.pdf},
   selected = {true},
+  talk     = {https://youtu.be/mIadBtuBq1w?t=5335},
+  video    = {https://youtu.be/ma8PEPW12o8},
 }
 
 @Article{Bolte-2021-VVE,
@@ -498,6 +530,7 @@
   doi      = {10.1111/cgf.14308},
   keywords = {visual analytics, weather forecasting, nowcasting},
   project  = {MetaVis},
+  video    = {https://vis.uib.no/wp-content/papercite-data/vids/Diehl-2021-HTC.mp4},
 }
 
 @Article{Garrison-2021-DIH,
@@ -529,9 +562,11 @@
   volume   = {40},
   abstract = {Line charts are an effective and widely used technique for visualizing series of ordered two-dimensional data points. The relationship between consecutive points is indicated by connecting line segments, revealing potential trends or clusters in the underlying data. However, when dealing with an increasing number of lines, the render order substantially influences the resulting visualization. Rendering transparent lines can help but unfortunately the blending order is currently either ignored or naively used, for example, assuming it is implicitly given by the order in which the data was saved in a file. Due to the noncommutativity of classic alpha blending, this results in contradicting visualizations of the same underlying data set, so-called "hallucinators". In this paper, we therefore present line weaver, a novel visualization technique for dense line charts. Using an importance function, we developed an approach that correctly considers the blending order independently of the render order and without any prior sorting of the data. We allow for importance functions which are either explicitly given or implicitly derived from the geometric properties of the data if no external data is available. The importance can then be applied globally to entire lines, or locally per pixel which simultaneously supports various types of user interaction. Finally, we discuss the potential of our contribution based on different synthetic and real-world data sets where classic or naive approaches would fail.},
   doi      = {10.1111/cgf.14316},
+  video    = {https://youtu.be/-hLF5XSR_ws},
   keywords = {information visualization, visualization techniques, line charts},
   project  = {MetaVis},
   selected = {true},
+  code     = {https://github.com/TTrautner/LineWeaver},
 }
 
 @Article{Mueller-2021-IDA,
@@ -548,6 +583,7 @@
   doi      = {10.1109/TVCG.2021.3056424},
   replicability = {https://www.replicabilitystamp.org/index.html#https-github-com-julianemu-integrateddualanalysisaproach-mda},
   project  = {VIDI},
+  video    = {https://youtu.be/rxIeRpwFKqM},
 }
 
 @Article{Garrison-2020-IVE,
@@ -564,6 +600,7 @@
   replicability = {https://www.replicabilitystamp.org/index.html#https-github-com-mmiv-center-spectramosaic-public},
   keywords = {medical visualization, magnetic resonance spectroscopy data, information visualization, user-centered design},
   project  = {VIDI},
+  video    = {https://youtu.be/Rzl7sl4WvdQ},
 }
 
 @Article{Kristiansen-2020-VIV,
@@ -578,6 +615,7 @@
   doi      = {10.1016/j.cag.2020.08.007},
   keywords = {information visualization, nested visualizations, nesting},
   project  = {MetaVis},
+  demo     = {https://vis.uib.no/visception/},
 }
 
 @InProceedings{Moerth-2020-PPI,
@@ -604,6 +642,7 @@
   volume   = {39},
   abstract = {Better understanding of the complex processes driving tumor growth and metastases is critical for developing targeted treatment strategies in cancer. Radiomics extracts large amounts of features from medical images which enables radiomic tumor profiling in combination with clinical markers. However, analyzing complex imaging data in combination with clinical data is not trivial and supporting tools aiding in these exploratory analyses are presently missing. In this paper, we present an approach that aims to enable the analysis of multiparametric medical imaging data in combination with numerical, ordinal, and categorical clinical parameters to validate established and unravel novel biomarkers. We propose a hybrid approach where dimensionality reduction to a single axis is combined with multiple linked views allowing clinical experts to formulate hypotheses based on all available imaging data and clinical parameters. This may help to reveal novel tumor characteristics in relation to molecular targets for treatment, thus providing better tools for enabling more personalized targeted treatment strategies. To confirm the utility of our approach, we closely collaborate with experts from the field of gynecological cancer imaging and conducted an evaluation with six experts in this field.},
   doi      = {10.1111/cgf.14172},
+  video    = {https://youtu.be/zwtDzwwX790},
   project  = {ttmedvis},
 }
 
@@ -722,7 +761,7 @@
   month     = sep,
   pages     = {1--10},
   abstract  = {Magnetic resonance spectroscopy (MRS) allows for assessment of tissue metabolite characteristics used often for early detection and treatment evaluation of brain-related pathologies. However, meaningful variations in ratios of tissue metabolites within a sample area are difficult to capture with current visualization tools. Furthermore, the learning curve to interpretation is steep and limits the more widespread adoption of MRS in clinical practice. In this design study, we collaborated with domain experts to design a novel visualization tool for the exploration of tissue metabolite concentration ratios in spectroscopy clinical and research studies. We present a data and task analysis for this domain, where MRS data attributes can be categorized into tiers of visual priority. We furthermore introduce a novel set of visual encodings for these attributes. Our result is SpectraMosaic, an interactive insight-generation tool for rapid exploration and comparison of metabolite ratios. We validate our approach with two case studies from MR spectroscopy experts, providing early qualitative evidence of the efficacy of the system for visualization of spectral data and affording deeper insights into these complex heterogeneous data.},
-  code      = {https://git.app.uib.no/Laura.Garrison/spectramosaic},
+  code      = {https://github.com/mmiv-center/spectramosaic-public},
   doi       = {10.2312/vcbm.20191225},
   event     = {VCBM 2019},
   journal   = {Computer Graphics Forum},
@@ -801,7 +840,7 @@
   pages     = {317--329},
   volume    = {38},
   abstract  = {Molecular surface representations are an important tool for the visual analysis of molecular structure and function. In this paper, we present a novel method for the visualization of dynamic molecular surfaces based on the Gaussian model. In contrast to previous approaches, our technique does not rely on the construction of intermediate representations such as grids or triangulated surfaces. Instead, it operates entirely in image space, which enables us to exploit visibility information to efficiently skip unnecessary computations. With this visibility-driven approach, we can visualize dynamic high-quality surfaces for molecules consisting of millions of atoms. Our approach requires no preprocessing, allows for the interactive adjustment of all properties and parameters, and is significantly faster than previous approaches, while providing superior quality.},
-  code      = {https://github.com/sbruckner/dynamol.git},
+  code      = {https://github.com/sbruckner/dynamol},
   doi       = {10.1111/cgf.13640},
   project   = {MetaVis},
   publisher = {The Eurographics Association and John Wiley and Sons Ltd.},
@@ -836,6 +875,7 @@
   doi      = {10.1109/TVCG.2018.2864656},
   project  = {MetaVis},
   selected = {true},
+  video    = {https://vis.uib.no/wp-content/papercite-data/vids/FinalVideo.mp4},
 }
 
 @Misc{Smit-2018-RAM,

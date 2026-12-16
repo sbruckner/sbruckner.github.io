@@ -5,7 +5,8 @@
 //   KEY.png|jpg       its thumbnail
 //   KEY-Poster.pdf    a poster (optional)
 // Optional BibTeX fields:
-//   video, code, demo URLs (demo: an interactive demo, e.g. in the browser)
+//   video, talk, code, demo URLs (talk: a recorded presentation; demo: an interactive demo);
+//                     video, talk and demo may list several, separated by commas
 //   supp              URL, or a file name in content/papers/
 //   pdf               URL, to link a PDF hosted elsewhere
 //   selected = {true} paper is listed on the home page
@@ -42,7 +43,8 @@ export interface Publication {
   abstract?: string; // HTML
   keywords: string[];
   selected: boolean;
-  links: { label: string; href: string; icon: string }[];
+  // more: further URLs of the same kind (several videos or demos), shown as numbers after the first
+  links: { label: string; href: string; icon: string; more?: string[] }[];
   pdf?: string;
   doi?: string;
   pages?: { first: string; last?: string };
@@ -62,6 +64,7 @@ const INTERNAL = new Set([
   'pdf',
   'supp',
   'video',
+  'talk',
   'vid',
   'code',
   'demo',
@@ -212,8 +215,14 @@ export function getPublications(): Publication[] {
     const links: Publication['links'] = [];
     if (pdf) links.push({ label: 'PDF', href: pdf, icon: 'mdi:file-pdf-box' });
     if (doi) links.push({ label: 'DOI', href: `https://doi.org/${doi}`, icon: 'mdi:link-variant' });
-    if (f.video) links.push({ label: 'Video', href: str(f.video)!, icon: 'mdi:play-circle-outline' });
-    if (f.demo) links.push({ label: 'Demo', href: str(raw.get(e.key)?.demo)!, icon: 'mdi:gesture-tap' });
+    // video, talk and demo may list several URLs, separated by commas: one link, numbered if there are more
+    const several = (list: string | undefined, label: string, icon: string) => {
+      const [href, ...more] = list?.split(/[\s,]+/).filter(Boolean) ?? [];
+      if (href) links.push({ label, href, icon, ...(more.length ? { more } : {}) });
+    };
+    several(str(f.video), 'Video', 'mdi:play-circle-outline');
+    several(str(f.talk), 'Talk', 'mdi:account-voice');
+    several(str(raw.get(e.key)?.demo), 'Demo', 'mdi:gesture-tap');
     if (f.code) links.push({ label: 'Code', href: str(f.code)!, icon: 'mdi:code-tags' });
     if (supp) links.push({ label: 'Supplement', href: supp, icon: 'mdi:paperclip' });
     if (poster) links.push({ label: 'Poster', href: poster, icon: 'mdi:presentation' });

@@ -37,7 +37,7 @@ add its old name to `content/old-pdf-names.yaml` so links to it keep working.
    entry (a hand-made `KEY.png`/`KEY.jpg`/`KEY.webp`) is never overwritten.
    Text of the paper that reaches into the chosen region (captions, cut-off lines) is removed automatically; add
    `keepText: true` to an entry to keep it.
-4. Optional fields: `video`, `code`, `demo` (URLs; `demo` is an interactive demo), `supp` (file name in `content/papers` or URL),
+4. Optional fields: `video`, `talk`, `code`, `demo` (URLs; `talk` is a recorded presentation, ideally with its start time (`?t=` seconds); `demo` is an interactive demo; `video`, `talk` and `demo` may list several, separated by commas), `supp` (file name in `content/papers` or URL),
    `pdf` (only for an external URL), `selected = {true}` (shown on the home page),
    `note` (an award like "Best Paper Award at …" gets a badge), `replicability` (link to the paper's entry at
    [replicabilitystamp.org](https://www.replicabilitystamp.org/); shows a Graphics Replicability Stamp badge).

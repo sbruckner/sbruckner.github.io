@@ -3,6 +3,7 @@
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import LinkChip from '../../components/LinkChip.astro';
 import Badges from '../../components/Badges.astro';
 import Authors from '../../components/Authors.astro';
 import PublicationScripts from '../../components/PublicationScripts.astro';
@@ -61,10 +62,7 @@ const description = (pub.abstract ?? pub.titleText).replace(/<[^>]+>/g, '').slic
 
         <div class="pub-links">
           {pub.links.map((l) => (
-            <a class="chip" href={l.href}>
-              <Icon name={l.icon} />
-              {l.label}
-            </a>
+            <LinkChip link={l} />
           ))}
         </div>
       </div>

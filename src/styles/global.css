@@ -323,6 +323,34 @@ main {
   text-decoration: none;
 }
 
+/* several links of one kind in one chip: "Video 1 · 2 · 3" */
+.chip-multi {
+  gap: 0;
+  padding-right: 0.3rem;
+  cursor: default;
+}
+.chip-multi a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: inherit;
+  text-decoration: none;
+}
+.chip-multi a + a {
+  margin-left: 0.2rem;
+  padding: 0 0.35rem;
+  border-left: 1px solid var(--border);
+}
+.chip-multi a:first-child {
+  padding-right: 0.35rem;
+}
+.chip-multi:hover {
+  color: var(--muted);
+}
+.chip-multi a:hover {
+  color: var(--link);
+}
+
 .chip[aria-pressed='true'],
 .chip[aria-expanded='true'] {
   color: var(--blue-ink);
