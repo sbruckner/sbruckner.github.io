@@ -1,0 +1,231 @@
+---
+// The map view of the publications page: thumbnails placed by similarity, with topic words over the clusters
+// and a year slider that grows the map over time. The layout is computed at build time (lib/map.ts).
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { getThumbnail } from '../lib/content';
+import { mapLayout } from '../lib/map';
+import type { Publication } from '../lib/bib';
+
+const { pubs } = Astro.props as { pubs: Publication[] };
+const layout = mapLayout(pubs);
+const byKey = new Map(pubs.map((p) => [p.key, p]));
+const years = pubs.map((p) => p.year);
+const [first, last] = [Math.min(...years), Math.max(...years)];
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+// the slider's years: above it, the number of papers so far (cumulative); below it, a label every five years
+const span = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+// the slider is a time axis from the start of the first year to the end of the last; labels mark the start of a year
+const at = (y: number) => `--p: ${((y - first) / (last + 1 - first)).toFixed(4)}`;
+---
+
+<section class="pub-map" aria-label="Map of publications by topic">
+  <p class="map-intro">
+    Similar papers sit close together; the words name the topics. Hover over a paper or a word, or drag the slider to
+    see the work grow year by year.
+  </p>
+  <div class="map-time">
+    <button type="button" class="icon-btn map-play" aria-label="Play years" title="Play years">
+      <Icon name="mdi:play" class="play" />
+      <Icon name="mdi:pause" class="pause" />
+    </button>
+    <div class="map-timeline" style={`--n: ${span.length}`}>
+      <svg class="map-growth" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">
+        <path class="all" />
+        <path class="so-far" />
+      </svg>
+      <input
+        type="range"
+        class="map-year"
+        min={first}
+        max={last + 1}
+        value={last + 1}
+        step="any"
+        aria-label="Show papers up to year"
+      />
+      <div class="map-ticks" aria-hidden="true">
+        {span
+          .filter((y) => y % 5 === 0)
+          .map((y) => (
+            <span style={at(y)}>{y}</span>
+          ))}
+      </div>
+    </div>
+    <output class="map-year-out">{last}</output>
+  </div>
+  <div class="map-stage" style={`aspect-ratio: ${layout.width} / ${layout.height}`}>
+    {layout.papers.map(({ key, x, y }, i) => {
+      const pub = byKey.get(key)!;
+      const preview = getThumbnail(key);
+      return (
+        <a
+          class="map-paper"
+          href={`/publications/${key}/`}
+          data-key={key}
+          data-year={pub.year}
+          data-date={(pub.year + (pub.month ? (pub.month - 0.5) / 12 : (i * 0.618034) % 1)).toFixed(3)}
+          data-title={pub.titleText}
+          data-venue={`${pub.venueName}, ${pub.year}`}
+          aria-label={`${pub.titleText} (${pub.year})`}
+          style={`left: ${pct(x - 0.5, layout.width)}; top: ${pct(y - 0.5, layout.height)}; width: ${pct(1, layout.width)}`}
+        >
+          {preview ? <Image src={preview} alt="" width={240} densities={[1, 2]} loading="lazy" /> : <span />}
+        </a>
+      );
+    })}
+    {layout.labels.map((l) => (
+      <button
+        type="button"
+        class="map-word"
+        data-keys={l.keys.join(' ')}
+        aria-pressed="false"
+        style={`left: ${pct(l.x, layout.width)}; top: ${pct(l.y, layout.height)}; font-size: ${((l.size / layout.width) * 100).toFixed(3)}cqw`}
+      >
+        {l.text}
+      </button>
+    ))}
+    <div class="map-tip" role="tooltip" hidden>
+      <strong></strong>
+      <span></span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const map = document.querySelector<HTMLElement>('.pub-map')!;
+  const stage = map.querySelector<HTMLElement>('.map-stage')!;
+  const papers = [...map.querySelectorAll<HTMLAnchorElement>('.map-paper')];
+  const words = [...map.querySelectorAll<HTMLButtonElement>('.map-word')];
+  const range = map.querySelector<HTMLInputElement>('.map-year')!;
+  const out = map.querySelector<HTMLOutputElement>('.map-year-out')!;
+  const growth = [...map.querySelectorAll<SVGPathElement>('.map-growth path')];
+  const timeline = map.querySelector<HTMLElement>('.map-timeline')!;
+  const play = map.querySelector<HTMLButtonElement>('.map-play')!;
+  const tip = map.querySelector<HTMLElement>('.map-tip')!;
+  // the slider is a point in time: papers published before it are shown (at their month, if known; otherwise spread
+  // over their year); the year shown is the last one that has begun
+  const dateOf = new Map(papers.map((p) => [p.dataset.key!, Number(p.dataset.date)]));
+  const yearOf = new Map(papers.map((p) => [p.dataset.key!, Number(p.dataset.year)]));
+  const [start, end] = [Number(range.min), Number(range.max)];
+  let shown = new Set(yearOf.keys());
+
+  // growth curve: papers published so far (of those the filters let through), as a share of all papers
+  function drawGrowth() {
+    let sum = 0;
+    const points: string[] = [];
+    for (let y = start; y < end; y++) {
+      for (const [key, py] of yearOf) if (py === y && shown.has(key)) sum++;
+      points.push(`${((y + 1 - start) / (end - start)).toFixed(4)},${(1 - sum / yearOf.size).toFixed(4)}`);
+    }
+    const area = `M0,1 L${points.join(' L')} L1,1 Z`;
+    for (const g of growth) g.setAttribute('d', area);
+  }
+
+  // the page's filters (search, type, topic) and the time on the slider decide what is on the map
+  function update() {
+    const t = Number(range.value);
+    out.value = String(Math.min(Math.max(Math.ceil(t - 1e-6) - 1, start), end - 1));
+    timeline.style.setProperty('--value', String((t - start) / (end - start)));
+    const visible = new Set<string>();
+    for (const p of papers) {
+      const later = dateOf.get(p.dataset.key!)! >= t;
+      p.classList.toggle('later', later);
+      p.classList.toggle('out', !later && !shown.has(p.dataset.key!));
+      p.tabIndex = later ? -1 : 0;
+      if (!later && shown.has(p.dataset.key!)) visible.add(p.dataset.key!);
+    }
+    for (const w of words) {
+      const keys = w.dataset.keys!.split(' ');
+      w.classList.toggle(
+        'later',
+        keys.every((k) => dateOf.get(k)! >= t)
+      );
+      w.classList.toggle('out', !keys.some((k) => visible.has(k)));
+    }
+  }
+  document.addEventListener('pubs:render', (e) => {
+    shown = (e as CustomEvent<{ shown: Set<string> }>).detail.shown;
+    drawGrowth();
+    update();
+  });
+  range.addEventListener('input', update);
+  // arrow keys move by whole years (the slider itself is continuous)
+  range.addEventListener('keydown', (e) => {
+    const step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    range.value = String(Math.min(end, Math.max(start, Math.round(Number(range.value)) + step)));
+    range.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
+  // play: time runs smoothly from the first year to the last
+  const YEAR_MS = 650;
+  let frame = 0;
+  const stop = () => {
+    if (!frame) return;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    map.classList.remove('playing');
+    range.dispatchEvent(new Event('input', { bubbles: true })); // lets the page note the year in the address
+  };
+  play.addEventListener('click', () => {
+    if (frame) return stop();
+    if (Number(range.value) >= end) range.value = String(start);
+    map.classList.add('playing');
+    let before = performance.now();
+    const tick = (now: number) => {
+      const t = Math.min(end, Number(range.value) + (now - before) / YEAR_MS);
+      before = now;
+      range.value = String(t);
+      update();
+      if (t >= end) return stop();
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+  });
+  range.addEventListener('pointerdown', stop);
+
+  // a word highlights its papers: while hovered, or pinned by a click
+  const highlight = () => {
+    const pinned = words.filter((w) => w.getAttribute('aria-pressed') === 'true');
+    const hovered = words.find((w) => w.matches(':hover, :focus-visible'));
+    const active = hovered ? [hovered, ...pinned] : pinned;
+    const keys = new Set(active.flatMap((w) => w.dataset.keys!.split(' ')));
+    stage.classList.toggle('focus', active.length > 0);
+    for (const p of papers) p.classList.toggle('lit', keys.has(p.dataset.key!));
+    for (const w of words) w.classList.toggle('lit', active.includes(w));
+  };
+  for (const w of words) {
+    w.addEventListener('click', () => {
+      w.setAttribute('aria-pressed', String(w.getAttribute('aria-pressed') !== 'true'));
+      highlight();
+    });
+    for (const ev of ['pointerenter', 'pointerleave', 'focus', 'blur'])
+      w.addEventListener(ev, () => requestAnimationFrame(highlight));
+  }
+
+  // tooltip with title and venue
+  const show = (p: HTMLElement) => {
+    tip.querySelector('strong')!.textContent = p.dataset.title!;
+    tip.querySelector('span')!.textContent = p.dataset.venue!;
+    tip.hidden = false;
+    const s = stage.getBoundingClientRect();
+    const r = p.getBoundingClientRect();
+    const w = tip.offsetWidth;
+    const x = Math.min(Math.max(r.left + r.width / 2 - s.left - w / 2, 0), s.width - w);
+    const below = r.top - s.top < tip.offsetHeight + 12;
+    tip.style.left = `${x}px`;
+    tip.style.top = `${below ? r.bottom - s.top + 8 : r.top - s.top - tip.offsetHeight - 8}px`;
+  };
+  for (const p of papers) {
+    p.addEventListener('pointerenter', () => show(p));
+    p.addEventListener('focus', () => show(p));
+    p.addEventListener('pointerleave', () => (tip.hidden = true));
+    p.addEventListener('blur', () => (tip.hidden = true));
+  }
+  // the first state (e.g. from ?year= in the address) is shown as it is, without animating to it
+  stage.classList.add('instant');
+  drawGrowth();
+  update();
+  requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.remove('instant')));
+</script>

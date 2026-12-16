@@ -60,11 +60,11 @@ const words = (text: string) =>
     .map((w) => w.replace(/(ies)$/, 'y').replace(/(ing|ed|es|s)$/, ''))
     .filter((w) => w.length > 2 && !STOP.has(w) && !/^\d+$/.test(w));
 
-type Vector = Map<string, number>;
+export type Vector = Map<string, number>;
 const vectorCache = new WeakMap<Publication[], Map<string, Vector>>();
 
 /** One unit-length TF-IDF vector per paper, computed once per list of papers. */
-function vectors(all: Publication[]): Map<string, Vector> {
+export function vectors(all: Publication[]): Map<string, Vector> {
   let cached = vectorCache.get(all);
   if (cached) return cached;
   const docs = all.map((p) => {
@@ -87,7 +87,7 @@ function vectors(all: Publication[]): Map<string, Vector> {
   return cached;
 }
 
-const cosine = (a: Vector, b: Vector) => {
+export const cosine = (a: Vector, b: Vector) => {
   let s = 0;
   for (const [w, x] of a) s += x * (b.get(w) ?? 0);
   return s;

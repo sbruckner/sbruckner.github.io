@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Publication from '../../components/Publication.astro';
 import PublicationScripts from '../../components/PublicationScripts.astro';
+import PublicationMap from '../../components/PublicationMap.astro';
 import { getPublications } from '../../lib/bib';
 import { themes, themesOf } from '../../lib/themes';
 import { site } from '../../lib/site';
@@ -35,6 +36,9 @@ const topics = themes
         </button>
         <button type="button" class="icon-btn" data-view="grid" aria-pressed="false" title="Gallery view">
           <Icon name="mdi:view-grid-outline" />
+        </button>
+        <button type="button" class="icon-btn" data-view="map" aria-pressed="false" title="Map view">
+          <Icon name="mdi:scatter-plot-outline" />
         </button>
       </div>
     </div>
@@ -81,6 +85,7 @@ const topics = themes
     </div>
   </header>
 
+  <PublicationMap pubs={pubs} />
   {years.map((year) => (
     <section class="year-group" id={`y${year}`}>
       <h2 class="year">{year}</h2>
@@ -106,7 +111,11 @@ const topics = themes
   const status = document.querySelector<HTMLElement>('.result-count')!;
   const clear = document.querySelector<HTMLButtonElement>('.clear-filters')!;
   const main = document.querySelector<HTMLElement>('main')!;
+  const yearRange = document.querySelector<HTMLInputElement>('.map-year')!;
   const state = { type: '', theme: '', view: 'list' };
+  // the map needs room; on small screens it falls back to the gallery
+  const wide = matchMedia('(min-width: 700px)');
+  const view = () => (state.view === 'map' && !wide.matches ? 'grid' : state.view);
 
   // one option per row is active ("All" clears that row); search and both rows combine
   const byType = (el: HTMLElement, type: string) => !type || el.dataset.category === type;
@@ -115,12 +124,14 @@ const topics = themes
   function render() {
     const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
     const searched = entries.filter((el) => terms.every((t) => el.dataset.search!.includes(t)));
-    let shown = 0;
+    const shownKeys = new Set<string>();
     for (const el of entries) {
       const ok = searched.includes(el) && byType(el, state.type) && byTheme(el, state.theme);
       el.hidden = !ok;
-      if (ok) shown++;
+      if (ok) shownKeys.add(el.id);
     }
+    const shown = shownKeys.size;
+    document.dispatchEvent(new CustomEvent('pubs:render', { detail: { shown: shownKeys } }));
     for (const g of groups) g.hidden = !g.querySelector('.pub:not([hidden])');
     for (const a of document.querySelectorAll<HTMLAnchorElement>('.year-index a'))
       a.classList.toggle('empty', !!document.getElementById(a.hash.slice(1))?.hidden);
@@ -138,8 +149,8 @@ const topics = themes
       b.setAttribute('aria-pressed', String(b.dataset.topic === state.theme));
       b.disabled = n === 0 && b.dataset.topic !== state.theme;
     }
-    views.forEach((v) => v.setAttribute('aria-pressed', String(v.dataset.view === state.view)));
-    main.dataset.view = state.view;
+    views.forEach((v) => v.setAttribute('aria-pressed', String(v.dataset.view === view())));
+    main.dataset.view = view();
 
     const filtered = terms.length > 0 || !!state.type || !!state.theme;
     status.textContent = filtered ? `${shown} of ${entries.length} publications` : `${entries.length} publications`;
@@ -151,6 +162,9 @@ const topics = themes
     if (state.type) params.set('type', state.type);
     if (state.theme) params.set('theme', state.theme);
     if (state.view !== 'list') params.set('view', state.view);
+    // the map's time slider runs to the end of the last year; ?year=2010 means "up to the end of 2010"
+    const until = Number(yearRange.value);
+    if (state.view === 'map' && until < Number(yearRange.max)) params.set('year', String(Math.ceil(until - 1e-6) - 1));
     history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
   }
 
@@ -166,13 +180,49 @@ const topics = themes
       render();
     })
   );
+  // switching views, thumbnails glide from where they were to where they are now
+  const thumbs = (v: string) =>
+    v === 'map'
+      ? [...document.querySelectorAll<HTMLElement>('.map-paper:not(.later)')].map(
+          (el) => [el.dataset.key!, el] as const
+        )
+      : entries.filter((el) => !el.hidden).map((el) => [el.id, el.querySelector<HTMLElement>('.pub-thumb')!] as const);
+  const onScreen = (r: DOMRect) => r.bottom > 0 && r.top < innerHeight && r.width > 0;
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+
   views.forEach((v) =>
     v.addEventListener('click', () => {
+      if (v.dataset.view === view()) return;
+      const before = new Map(thumbs(view()).map(([k, el]) => [k, el.getBoundingClientRect()]));
       state.view = v.dataset.view!;
-      localStorage.setItem('pub-view', state.view);
       render();
+      if (still.matches) return;
+      const first = document.querySelector<HTMLElement>(view() === 'map' ? '.pub-map' : '.year-group:not([hidden])');
+      if (first && first.getBoundingClientRect().top < 0) first.scrollIntoView({ block: 'start' });
+      for (const [k, el] of thumbs(view())) {
+        const to = el.getBoundingClientRect();
+        if (!onScreen(to)) continue;
+        const from = before.get(k);
+        if (from && onScreen(from)) {
+          const dx = from.left - to.left,
+            dy = from.top - to.top,
+            s = from.width / to.width;
+          el.animate(
+            [
+              { transformOrigin: '0 0', transform: `translate(${dx}px, ${dy}px) scale(${s})` },
+              { transformOrigin: '0 0', transform: 'none' },
+            ],
+            {
+              duration: 700,
+              easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+            }
+          );
+        } else el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 250, fill: 'backwards' });
+      }
     })
   );
+  yearRange.addEventListener('input', render);
+  wide.addEventListener('change', render);
   clear.addEventListener('click', () => {
     input.value = '';
     state.type = state.theme = '';
@@ -192,6 +242,7 @@ const topics = themes
   input.value = params.get('q') ?? '';
   state.type = params.get('type') ?? '';
   state.theme = params.get('theme') ?? '';
-  state.view = params.get('view') ?? localStorage.getItem('pub-view') ?? 'list';
+  state.view = params.get('view') ?? 'list';
+  if (params.has('year')) yearRange.value = String(Number(params.get('year')) + 1);
   render();
 </script>

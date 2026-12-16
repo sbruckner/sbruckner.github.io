@@ -46,6 +46,10 @@ Titles are shown in sentence case; protect proper nouns with braces, e.g. `{Dros
 Each paper gets its own page at `/publications/KEY/` with Google Scholar metadata, a share image (its thumbnail) and up to
 three related papers. These are found automatically: similar wording of title, keywords and abstract, shared co-authors,
 keywords, research themes and projects (optional field `project`, comma-separated).
+The publications page also has a map view: papers placed by the same text similarity, with words from their keywords
+naming the clusters and a year slider. It is laid out at build time (`src/lib/map.ts`). Keywords therefore matter: use
+specific, consistently spelled ones (one spelling per topic, e.g. always `narrative visualization`), and broad terms
+only where they are the main subject.
 Research themes on the home page are assigned automatically from title and keywords (see `content/site.yaml`);
 a theme appears once it has at least five papers.
 
