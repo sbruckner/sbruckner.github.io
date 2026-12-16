@@ -40,10 +40,24 @@ links:
 themes:
   - name: Volume visualization
     description: 'Rendering and exploring volumetric data, from GPU ray casting to interactive illumination.'
-    terms: [volume, volumetric, raycasting, isosurface]
+    terms:
+      [
+        volume,
+        volumetric,
+        raycasting,
+        isosurface,
+        transfer function,
+        illumination,
+        shadow,
+        clipping,
+        reformation,
+        cross-section,
+        exploded view,
+        bricking,
+      ]
   - name: Illustrative visualization
     description: 'Exploded views, cutaways, ghosting and abstraction: techniques from illustration that reveal what matters.'
-    terms: [illustrat, exploded view, ghost, abstraction, style transfer]
+    terms: [illustrat, exploded view, ghost, abstraction, style transfer, non-photorealistic, halo, expressive, cutaway]
   - name: Medicine and life sciences
     description: 'Visual tools for clinical imaging, physiology, proteomics and molecular biology, built with domain experts.'
     terms:
@@ -62,6 +76,13 @@ themes:
         blood,
         connectomics,
         haplotyp,
+        proteom,
+        spectroscopy,
+        vessel visualization,
+        anatom,
+        surgical,
+        ultrasound,
+        segmentation,
       ]
   - name: Visual analytics and decision making
     description: 'Exploring parameter spaces, ensembles and preferences to support analysis and decisions.'
