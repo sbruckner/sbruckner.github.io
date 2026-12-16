@@ -42,6 +42,7 @@ export interface Publication {
   replicability?: string; // URL of the Graphics Replicability Stamp entry
   abstract?: string; // HTML
   keywords: string[];
+  projects: string[]; // research projects the paper belongs to (bib field project, comma-separated)
   selected: boolean;
   // more: further URLs of the same kind (several videos or demos), shown as numbers after the first
   links: { label: string; href: string; icon: string; more?: string[] }[];
@@ -244,6 +245,7 @@ export function getPublications(): Publication[] {
       replicability: str(raw.get(e.key)?.replicability), // verbatim: the URL has a #
       abstract: str(f.abstract),
       keywords: (f.keywords ?? []).map(clean),
+      projects: (str(f.project) ?? '').split(/\s*,\s*/).filter(Boolean),
       selected: String(f.selected).toLowerCase() === 'true',
       links,
       pdf,

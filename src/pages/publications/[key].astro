@@ -26,9 +26,28 @@ const venueTag =
       ? 'citation_dissertation_institution'
       : 'citation_conference_title';
 const description = (pub.abstract ?? pub.titleText).replace(/<[^>]+>/g, '').slice(0, 300);
+
+// the paper, for search engines (schema.org)
+const article = {
+  '@type': pub.type === 'phdthesis' || pub.type === 'mastersthesis' ? 'Thesis' : 'ScholarlyArticle',
+  headline: pub.titleText,
+  name: pub.titleText,
+  author: pub.authors.map((a) => ({ '@type': 'Person', name: authorName(a) })),
+  datePublished: String(pub.year),
+  ...(pub.venueName && {
+    isPartOf: { '@type': pub.category === 'journal' ? 'Periodical' : 'CreativeWork', name: pub.venueName },
+  }),
+  ...(pub.abstract && { abstract: pub.abstract.replace(/<[^>]+>/g, '') }),
+  ...(pub.keywords.length && { keywords: pub.keywords.join(', ') }),
+  ...(pub.doi && {
+    sameAs: `https://doi.org/${pub.doi}`,
+    identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: pub.doi },
+  }),
+  url: new URL(Astro.url.pathname, Astro.site).href,
+};
 ---
 
-<Base title={pub.titleText} description={description}>
+<Base title={pub.titleText} description={description} image={preview} type="article" structured={article}>
   <Fragment slot="head">
     <meta name="citation_title" content={pub.titleText} />
     {pub.authors.map((a) => (

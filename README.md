@@ -43,7 +43,9 @@ add its old name to `content/old-pdf-names.yaml` so links to it keep working.
    [replicabilitystamp.org](https://www.replicabilitystamp.org/); shows a Graphics Replicability Stamp badge).
 
 Titles are shown in sentence case; protect proper nouns with braces, e.g. `{Drosophila}` or `{ICEVis}`.
-Each paper gets its own page at `/publications/KEY/` with Google Scholar metadata and related papers.
+Each paper gets its own page at `/publications/KEY/` with Google Scholar metadata, a share image (its thumbnail) and up to
+three related papers. These are found automatically: similar wording of title, keywords and abstract, shared co-authors,
+keywords, research themes and projects (optional field `project`, comma-separated).
 Research themes on the home page are assigned automatically from title and keywords (see `content/site.yaml`);
 a theme appears once it has at least five papers.
 

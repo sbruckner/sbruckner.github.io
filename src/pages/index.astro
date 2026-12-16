@@ -50,9 +50,20 @@ const newsIcon = {
   thesis: 'mdi:school-outline',
   news: 'mdi:bullhorn-outline',
 };
+
+// who this page is about, for search engines (schema.org Person)
+const person = {
+  '@type': 'Person',
+  name: site.name,
+  url: new URL('/', Astro.site).href,
+  jobTitle: site.role,
+  description: site.description,
+  affiliation: site.affiliations.map((a) => ({ '@type': 'Organization', name: a.name, url: a.url })),
+  sameAs: site.links.filter((l) => !l.url.startsWith('mailto:')).map((l) => l.url),
+};
 ---
 
-<Base>
+<Base type="profile" structured={person}>
   <section class="hero">
     <Image class="portrait" src={site.portraitImage} alt={`Portrait of ${site.name}`} width={440} loading="eager" />
     <div class="hero-text">
