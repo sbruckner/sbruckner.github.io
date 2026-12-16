@@ -188,7 +188,9 @@ cv:
         date: 2012
 
     Juries and Award Committees:
-      - name: Head of the EuroVis Best PhD Award Committee
+      - name: EuroVis Best PhD Award Committee Chair
+        date: 2026
+      - name: Karl-Heinz Höhne Award for Medical Visualization Chair
         date: 2026
       - name: IEEE PacificVis Best Journal Paper Committee
         date: 2025
@@ -196,9 +198,9 @@ cv:
         date: 2025
       - name: VCBM Best Short Paper Committee
         date: 2024
-      - name: IEEE VIS Paper Committee
+      - name: IEEE VIS Best Paper Committee
         date: 2023
-      - name: Karl-Heinz Höhne Award for Medical Visualization Jury Member
+      - name: Karl-Heinz Höhne Award for Medical Visualization
         date: 2023
       - name: Eurographics Best PhD Award Committee
         date: 2022
@@ -208,13 +210,13 @@ cv:
         date: 2020
       - name: VCBM Best Paper Committee
         date: 2020
-      - name: Karl-Heinz Höhne Award for Medical Visualization Jury Member
+      - name: Karl-Heinz Höhne Award for Medical Visualization
         date: 2020
-      - name: Karl-Heinz Höhne Award for Medical Visualization Jury Member
+      - name: Karl-Heinz Höhne Award for Medical Visualization
         date: 2018
-      - name: Karl-Heinz Höhne Award for Medical Visualization Jury Member
+      - name: Karl-Heinz Höhne Award for Medical Visualization
         date: 2016
-      - name: Karl-Heinz Höhne Award for Medical Visualization Jury Member
+      - name: Karl-Heinz Höhne Award for Medical Visualization
         date: 2014
 
     Authoritative Bodies:
