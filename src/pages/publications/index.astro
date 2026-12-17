@@ -103,6 +103,8 @@ const topics = themes
 
 <script>
   const input = document.querySelector<HTMLInputElement>('.search input')!;
+  // the full placeholder does not fit on a phone
+  if (matchMedia('(max-width: 560px)').matches) input.placeholder = 'Search publications';
   const entries = [...document.querySelectorAll<HTMLElement>('.year-group .pub')];
   const groups = [...document.querySelectorAll<HTMLElement>('.year-group')];
   const typeButtons = [...document.querySelectorAll<HTMLButtonElement>('.filters [data-type]')];

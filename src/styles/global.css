@@ -285,9 +285,19 @@ main {
   padding: 0;
 }
 
-.footer-inner li + li::before {
+.footer-inner li:not(:last-child)::after {
   content: '·';
   margin: 0 0.6rem;
+}
+
+@media (max-width: 560px) {
+  .footer-inner ul {
+    flex-direction: column;
+  }
+
+  .footer-inner li::after {
+    display: none;
+  }
 }
 
 .footer-inner a {
@@ -433,10 +443,22 @@ main {
   padding: 0;
 }
 
-.affiliations li + li::before {
+/* the separator trails its item, so a wrapped line never starts with one */
+.affiliations li:not(:last-child)::after {
   content: '·';
   margin: 0 0.5rem;
   color: var(--faint);
+}
+
+/* phones: one unit per line */
+@media (max-width: 560px) {
+  .affiliations {
+    flex-direction: column;
+  }
+
+  .affiliations li::after {
+    display: none;
+  }
 }
 
 .affiliations a {
@@ -1000,6 +1022,34 @@ main {
 .filters .count {
   color: var(--faint);
   font-variant-numeric: tabular-nums;
+}
+
+.views {
+  flex-wrap: nowrap;
+  flex-shrink: 0;
+}
+
+.filters .chip {
+  white-space: nowrap;
+}
+
+/* the "/" shortcut means nothing without a keyboard */
+@media (hover: none) {
+  .search kbd {
+    display: none;
+  }
+}
+
+/* phones: labels above their chips, so the chips get the full width */
+@media (max-width: 560px) {
+  .filter-row {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+
+  .filters .chip {
+    padding: 0.25rem 0.7rem;
+  }
 }
 
 .views .icon-btn[aria-pressed='true'] {
