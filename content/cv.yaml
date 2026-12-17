@@ -526,3 +526,67 @@ cv:
         location: TU Wien, Austria
         date: 2015
         summary: '[Interactive Integrated Exploration and Management of Visualization Parameters](https://sbruckner.github.io/assets/pdf/Mindek-2015-IIE-Thesis.pdf)'
+
+    Reviewed PhD and Habilitation Theses:
+      - name: Dimitri Kraft
+        location: University of Rostock, Germany
+        date: 2026
+        summary: A Camera-Based Approach to Personalized Health Interventions and Recommendations at Visual Display Unit Workplaces
+      - name: Áron Samuel Kovács
+        location: TU Wien, Austria
+        date: 2025
+        summary: '[3D Style Transfer: Lifting 2D Methods to 3D and Enabling Interactive Guidance](https://doi.org/10.34726/hss.2026.137815)'
+      - name: Tim Driesen-Micklitz
+        location: University of Rostock, Germany
+        date: 2025
+        summary: '[Personalized User Interfaces for Automated Driving – Development, Implementation, and Evaluation of an Adaptation Model](https://rosdok.uni-rostock.de/resolve/id/rosdok_disshab_0000003554)'
+      - name: Lars Nonnemann
+        location: University of Rostock, Germany
+        date: 2025
+        summary: '[A Multifaceted Model for the Layered Orchestration of Independent Visual Analysis Tools](https://doi.org/10.18453/rosdok_id00005049)'
+      - name: Jochen Jankowai
+        location: Linköping University, Sweden
+        date: 2025
+        summary: '[Multi-Field Visualisation via Trait-Induced Merge Trees](https://www.diva-portal.org/smash/record.jsf?pid=diva2:1902089)'
+      - name: Dominik Engel
+        location: Ulm University, Germany
+        date: 2024
+        summary: '[Deep Learning in Volume Rendering](https://oparu.uni-ulm.de/items/6c430b0d-162c-4d15-9f4a-d209ec59dfbd)'
+      - name: Radek Ošlejšek
+        location: Brno University of Technology, Czech Republic
+        date: 2022
+        summary: Visual Analytics for Cybersecurity Education and Training
+        highlights:
+          - Habilitation thesis
+      - name: Gaëlle Candel
+        location: PSL University, France
+        date: 2022
+        summary: '[Connecting Graphs to Machine Learning](https://theses.hal.science/tel-04468580)'
+      - name: Ondřej Texler
+        location: Czech Technical University in Prague, Czech Republic
+        date: 2021
+        summary: Example-based Style Transfer of Hand-drawn Content
+      - name: Adam Jurčík
+        location: Masaryk University, Czech Republic
+        date: 2017
+        summary: '[Detection and Visualization of Protein Surface Features](https://is.muni.cz/th/b7t2t/)'
+      - name: Thomas Kroes
+        location: TU Delft, Netherlands
+        date: 2015
+        summary: '[Medical Visualization and Simulation for Customizable Surgical Guides](https://publications.graphics.tudelft.nl/papers/377)'
+      - name: Rasmus Barringer
+        location: Lund University, Sweden
+        date: 2015
+        summary: '[Fast and High-Quality Visibility Determination](https://lup.lub.lu.se/record/5471133)'
+      - name: Kai Lawonn
+        location: University of Magdeburg, Germany
+        date: 2014
+        summary: '[Illustrative Visualization of Medical Data Sets](https://doi.org/10.25673/4157)'
+      - name: Çağatay Turkay
+        location: University of Bergen, Norway
+        date: 2013
+        summary: '[Integrating Computational Tools in Interactive and Visual Methods for Enhancing High-dimensional Data and Cluster Analysis](https://vis.uib.no/publications/turkay13thesis/)'
+      - name: Endre Lidal
+        location: University of Bergen, Norway
+        date: 2013
+        summary: '[Sketch-based Storytelling for Cognitive Problem Solving: Externalization, Evaluation, and Communication in Geology](https://bora.uib.no/handle/1956/7175)'
