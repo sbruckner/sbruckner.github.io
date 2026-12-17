@@ -39,7 +39,7 @@ links:
 # the description is shown on the home page
 themes:
   - name: Volume visualization
-    description: 'Rendering and exploring volumetric data, from GPU ray casting to interactive illumination.'
+    description: 'Interactive techniques for the rendering, exploration, and manipulation of volumetric data, e.g., from medical imaging.'
     terms:
       [
         volume,
@@ -56,10 +56,10 @@ themes:
         bricking,
       ]
   - name: Illustrative visualization
-    description: 'Exploded views, cutaways, ghosting and abstraction: techniques from illustration that reveal what matters.'
+    description: 'Techniques adopted from scientific illustration, such as exploded views and cutaways, to emphasize important features and suppress unwanted detail.'
     terms: [illustrat, exploded view, ghost, abstraction, style transfer, non-photorealistic, halo, expressive, cutaway]
   - name: Medicine and life sciences
-    description: 'Visual tools for clinical imaging, physiology, proteomics and molecular biology, built with domain experts.'
+    description: 'Visualization for medical imaging, physiology, proteomics, and molecular biology, developed in collaboration with domain experts.'
     terms:
       [
         medical,
@@ -85,7 +85,7 @@ themes:
         segmentation,
       ]
   - name: Visual analytics and decision making
-    description: 'Exploring parameter spaces, ensembles and preferences to support analysis and decisions.'
+    description: 'Interactive visual analysis of simulations, ensembles, and parameter spaces, and visualization as a means to support decision-making.'
     terms:
       [
         visual analytics,
@@ -97,7 +97,7 @@ themes:
         ensemble,
       ]
   - name: Visualization design
-    description: 'Charts, layouts and encodings for complex data, and studies of how well they work.'
+    description: 'Visual representations of dense, hierarchical, and multi-dimensional data, and methods that support the design of multi-view visualizations.'
     terms:
       [
         visualization design,
@@ -113,8 +113,8 @@ themes:
         glyph,
       ]
   - name: Narrative visualization
-    description: 'Data-driven stories that communicate science and medicine to broad audiences.'
+    description: 'Narrative visualization for communicating scientific and medical data to a general audience.'
     terms: [narrative, storytelling, scrollytelling, infographic, visual communication]
   - name: Immersive and perceptual rendering
-    description: 'Rendering for virtual reality that adapts to how and where people look.'
+    description: 'Rendering and interaction techniques for virtual reality and immersive analytics.'
     terms: [virtual reality, foveated, immersive, gaze-, perceptual]
