@@ -41,13 +41,14 @@ for (const t of [...themeCards].sort((a, b) => a.count - b.count)) {
   t.preview.forEach((p) => used.add(p.key));
 }
 
-// papers, honors, theses and content/news.yaml, newest first
+// papers, honors, theses, service and content/news.yaml, newest first
 const news = getNews();
 const newsYears = [...new Set(news.map((n) => n.sortKey.slice(0, 4)))];
 const newsIcon = {
   paper: 'mdi:file-document-outline',
   award: 'mdi:trophy-outline',
   thesis: 'mdi:school-outline',
+  service: 'mdi:account-group-outline',
   news: 'mdi:bullhorn-outline',
 };
 
